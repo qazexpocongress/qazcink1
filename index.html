@@ -1,0 +1,1311 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Закупки Казцинк</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Always light (the customer asked for a white page). Layout: left navigation rail + working area with a period bar; supplier and product pages open with a coloured hero band. */
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --surface-2:#F9FAFB; --line:#E4E7EC; --line-2:#EEF0F3;
+  --fg:#101828; --fg-2:#475467; --fg-3:#667085; --fg-4:#98A2B3;
+  --accent:#2B59C3; --accent-soft:#EEF3FF; --accent-ink:#1D3F91;
+  --good:#079455; --good-soft:#ECFDF3; --good-ink:#067647;
+  --hi:#D92D20; --hi-soft:#FEF3F2; --hi-ink:#B42318;
+  --mid:#DC6803; --mid-soft:#FFFAEB; --mid-ink:#B54708;
+  --lo:#667085; --lo-soft:#F2F4F7; --lo-ink:#475467;
+  --c1:#2B59C3; --c2:#8E6CEF; --c3:#12A594; --c4:#E8A33C;
+  --bar:#C7D4F5; --hero:#16233F; --hero-fg:#F2F5FB; --hero-2:#AAB7D1;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --overlay:rgba(16,24,40,.35);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono);font-size:12px}
+a{color:var(--accent)}
+
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side-col{background:var(--surface);border-right:1px solid var(--line)}
+.side{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;display:flex;flex-direction:column;gap:22px;padding-block:22px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:14px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:32px;height:32px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.brand b{display:block;font-size:14px;font-weight:600}
+.brand span{display:block;font-size:12px;color:var(--fg-3)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:var(--fg-2);text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--surface-2);color:var(--fg)}
+.nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink)}
+.nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-sep{height:1px;background:var(--line-2);margin:6px 8px}
+.side-foot{margin-top:auto;padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-2);font-size:12px;color:var(--fg-3);line-height:1.5}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding-block:14px;padding-left:max(16px,2.2vw);padding-right:max(16px,env(safe-area-inset-right,0px),2.2vw);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.top-t{margin-right:auto;min-width:0}
+.top-t h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.top-t p{margin:2px 0 0;font-size:13px;color:var(--fg-3)}
+.back{appearance:none;border:0;background:none;color:var(--fg-3);font-size:13px;padding:0;cursor:pointer;margin-bottom:2px}
+.back:hover{color:var(--accent)}
+.period{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:var(--shadow)}
+.period button{appearance:none;border:0;background:none;height:30px;padding:0 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--fg-2);cursor:pointer;white-space:nowrap}
+.period button:hover{background:var(--surface-2)}
+.period button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+.content{padding-block:20px 48px;padding-left:max(16px,2.2vw);padding-right:max(16px,env(safe-area-inset-right,0px),2.2vw);display:flex;flex-direction:column;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:0}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line-2)}
+.card-h h2{margin:0;font-size:15px;font-weight:600}
+.card-h p{margin:2px 0 0;font-size:12.5px;color:var(--fg-3)}
+.card-b{padding:14px 18px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.g32{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.kpi{padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.kpi span{font-size:13px;color:var(--fg-3);font-weight:500}
+.kpi b{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.kpi small{font-size:12px;color:var(--fg-3)}
+.kpi.save b{color:var(--good)}
+.kpi.risk b{color:var(--hi)}
+.kpi.go{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.kpi.go:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fgrp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fgrp+.fgrp{border-left:1px solid var(--line);padding-left:14px;margin-left:6px}
+.fgrp-l{font-size:12px;font-weight:600;color:var(--fg-3);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.f{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.f label{font-size:12px;color:var(--fg-3);white-space:nowrap}
+.f select,.f input{border:0;background:transparent;outline:none;font-size:13px;font-weight:500;max-width:280px;min-width:0}
+.f input{width:240px;font-weight:400}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{appearance:none;border:1px solid var(--line);background:var(--surface);height:34px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:500;color:var(--fg-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tabs button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.sw{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none}
+.tabs.dyn{margin-bottom:6px}
+.tabs.dyn button{height:28px;padding:0 10px;font-size:12.5px}
+
+/* lists */
+.lst{display:flex;flex-direction:column}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-2);text-align:left}
+.li:last-child{border-bottom:0}
+button.li{appearance:none;border:0;border-bottom:1px solid var(--line-2);background:none;width:100%;cursor:pointer;color:inherit;font:inherit}
+button.li:last-child{border-bottom:0}
+button.li:hover .li-t{color:var(--accent)}
+.li-t{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li-s{font-size:12px;color:var(--fg-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li-r{text-align:right;white-space:nowrap}
+.li-r small{display:block;font-size:12px;color:var(--fg-3)}
+.li-bar{grid-column:1/-1;height:5px;border-radius:99px;background:var(--line-2);overflow:hidden}
+.li-bar i{display:block;height:100%;border-radius:99px;background:var(--bar)}
+
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;font-weight:500;color:var(--fg-3);background:var(--surface-2);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th button{appearance:none;border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit;display:inline-flex;gap:4px;align-items:center}
+th .ar{font-size:10px;color:var(--fg-4)}
+th.on .ar{color:var(--accent)}
+td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+tbody tr.go{cursor:pointer}
+tbody tr.go:hover td{background:var(--surface-2)}
+td.r,th.r{text-align:right;white-space:nowrap}
+td.nw{white-space:nowrap}
+.cm{font-weight:500}
+.cs{font-size:12px;color:var(--fg-3);margin-top:2px}
+.clip{max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.share{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.share i{display:block;height:6px;border-radius:99px;background:var(--bar)}
+.t-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line-2);font-size:13px;color:var(--fg-3)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:500;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--surface-2)}
+.btn-p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-p:hover{background:var(--accent-ink)}
+.empty{padding:36px 18px;text-align:center;color:var(--fg-3)}
+.loading{padding:60px 20px;text-align:center;color:var(--fg-3)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 4px 0 12px;border-radius:99px;font-size:13px;font-weight:500;background:var(--surface-2);border:1px solid var(--line);color:var(--fg);max-width:100%}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip button{width:28px;height:28px;border-radius:99px;border:0;background:transparent;color:var(--fg-2);cursor:pointer;font-size:14px}.chip button:hover{background:var(--line)}
+tr.nopage td{cursor:default}tr.nopage .cm{color:var(--fg-2)}
+.drill-more{display:flex;justify-content:flex-start;padding:10px 12px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap;background:var(--surface-2);border:1px solid var(--line);color:var(--fg-2)}
+.save-t{color:var(--good-ink);font-weight:600}
+
+/* segments */
+.segs{display:flex;flex-direction:column;gap:4px}
+.seg-row{appearance:none;border:0;background:none;width:100%;display:grid;grid-template-columns:140px minmax(0,1fr) 110px 52px;gap:14px;align-items:center;padding:10px 8px;border-radius:8px;cursor:pointer;text-align:left;color:inherit}
+.seg-row:hover{background:var(--surface-2)}
+.seg-n{display:flex;align-items:center;gap:8px;font-weight:500}
+.seg-bar{height:10px;border-radius:99px;background:var(--line-2);overflow:hidden}
+.seg-bar i{display:block;height:100%;border-radius:99px}
+.seg-v{text-align:right;font-weight:600}
+.seg-p{text-align:right;color:var(--fg-3)}
+.hint{font-size:12px;color:var(--fg-3);margin:10px 0 0;line-height:1.5}
+
+/* charts */
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--fg-3);font-size:11px;font-family:var(--font)}
+.chart .grid{stroke:var(--line-2)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--fg-3);margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.tip{position:fixed;z-index:40;pointer-events:none;background:var(--fg);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.45;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+
+/* group drill */
+.grp-open td{background:var(--surface-2)}
+.drill{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:6px 4px 10px}
+.drill h4{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--fg-3);text-transform:uppercase;letter-spacing:.04em}
+
+/* hero */
+.hero{border-radius:14px;background:var(--hero);color:var(--hero-fg);padding:24px 26px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c1) 45%,transparent),transparent 70%);opacity:.55;pointer-events:none}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.hero-tags span{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:500;background:rgba(255,255,255,.1);color:var(--hero-fg);border:1px solid rgba(255,255,255,.14)}
+.hero h2{margin:0;font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wrap:balance;position:relative;max-width:60ch}
+.hero-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;position:relative}
+.hero-facts div{display:flex;flex-direction:column;gap:2px}
+.hero-facts b{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.hero-facts span{font-size:12px;color:var(--hero-2)}
+.hero-facts .sv b{color:#6CE9A6}
+
+/* price ladder */
+.ladder{display:flex;flex-direction:column;gap:2px}
+.lad{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 210px;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-2)}
+.lad:last-child{border-bottom:0}
+.lad-n{min-width:0}
+.save-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}.save-top b{font-size:28px;font-weight:600}.save-top span{color:var(--fg-2);font-size:14px}
+.yb-hit{cursor:pointer}.yb-hit:hover{fill:var(--accent-soft);fill-opacity:.5}
+.uchk{display:flex;flex-direction:column}
+.uchk>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line-2);font-size:13.5px}
+.uchk>div:first-child{border-top:0;padding-top:0}
+.uchk span:first-child{display:flex;flex-direction:column;min-width:0}
+.uchk small{font-size:12px;color:var(--fg-3);margin-top:2px}
+.bdg{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;font-size:12px;font-weight:500;background:var(--surface-2);border:1px solid var(--line);color:var(--fg-2);white-space:nowrap}
+.bdg.g{background:var(--good-soft);color:var(--good-ink);border-color:transparent}
+.bdg.r{background:var(--hi-soft);color:var(--hi-ink);border-color:transparent}
+.bdg.w{background:#FEF6EE;color:#B93815;border-color:transparent}
+.uh3{font-size:13.5px;font-weight:600;margin:0 0 10px;color:var(--fg)}
+.ucq{display:flex;flex-direction:column;gap:12px}
+.ucq>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13px}
+.ucq>div>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ucq>div>b{font-weight:500;color:var(--fg-2)}
+.ukb{grid-column:1/-1;height:6px;border-radius:4px;background:var(--line-2);overflow:hidden}
+.ukb i{display:block;height:100%;border-radius:4px}
+.hero-tags .hflag.w{background:#F79009;color:#fff;border-color:transparent}
+.hero-tags .hflag.r{background:#F04438;color:#fff;border-color:transparent}
+.lvl-lg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12.5px;color:var(--fg-2);margin:-4px 0 16px}.lvl-lg b{font-weight:600;color:var(--fg)}.lvl-lg span{display:inline-flex;align-items:center;gap:6px}.lvl-lg i{width:10px;height:10px;border-radius:3px;display:inline-block}.lvl-lg .lvl-n{color:var(--fg-3)}
+.lad-track{position:relative;height:18px;background:var(--line-2);border-radius:5px}
+.lad-bar{position:absolute;top:0;bottom:0;left:0;background:var(--accent);border-radius:5px 0 0 5px}
+.lad-bar.best{background:var(--good);border-radius:5px}
+.lad-bar.sm{background:var(--fg-4);border-radius:5px}
+.lad-bar.ex{background:var(--hi);border-radius:0 5px 5px 0}
+.lad-best{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--good-ink)}
+.lad-lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--fg-2);padding:0 0 12px;border-bottom:1px solid var(--line-2);margin-bottom:4px}
+.lad-lg span{display:inline-flex;align-items:center;gap:6px}
+.lad-lg i{display:inline-block;width:14px;height:10px;border-radius:3px}
+.lad-lg i.dash{width:0;height:14px;border-left:2px dashed var(--good-ink);border-radius:0}
+.lad-r{text-align:right}
+.lad-r b{display:block;font-weight:600}
+.lad-r small{font-size:12px;color:var(--fg-3)}
+.yrs{display:flex;gap:4px;flex-wrap:wrap}
+.yrs button{appearance:none;border:1px solid var(--line);background:var(--surface);height:28px;padding:0 10px;border-radius:7px;font-size:12.5px;font-weight:500;cursor:pointer;color:var(--fg-2)}
+.yrs button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.yrs button:disabled{opacity:.4;cursor:default}
+
+/* risks */
+.inds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ind{appearance:none;text-align:left;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:8px;color:inherit;font:inherit}
+.ind:hover,.ind[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.ind h3{margin:0;font-size:13.5px;font-weight:600;line-height:1.35}
+.ind-n{display:flex;align-items:baseline;gap:10px}
+.ind-n b{font-size:20px;font-weight:600}
+.ind-n span{font-size:12px;color:var(--fg-3)}
+.lvl-bar{display:flex;height:5px;border-radius:99px;overflow:hidden;background:var(--line-2)}
+.lvl-bar i{display:block;height:100%}
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-hi{background:var(--hi-soft);color:var(--hi-ink)}
+.b-mid{background:var(--mid-soft);color:var(--mid-ink)}
+.b-lo{background:var(--lo-soft);color:var(--lo-ink)}
+.scrim{position:fixed;inset:0;background:var(--overlay);z-index:20}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);z-index:21;background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.p-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 22px 14px;border-bottom:1px solid var(--line-2)}
+.p-h h2{margin:6px 0 0;font-size:17px;font-weight:600;line-height:1.35;word-break:break-word}
+.p-x{appearance:none;border:1px solid var(--line);background:var(--surface);width:34px;height:34px;border-radius:8px;cursor:pointer;flex:none;font-size:18px;line-height:1;color:var(--fg-2)}
+.p-b{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:18px}
+.why{padding:14px 16px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-2);font-size:13.5px;line-height:1.55;color:var(--fg-2)}
+.why b{color:var(--fg)}
+.kv{display:grid;grid-template-columns:140px minmax(0,1fr);gap:9px 16px;margin:0;font-size:13px}
+.kv dt{color:var(--fg-3)}
+.kv dd{margin:0;word-break:break-word}
+.p-f{display:flex;gap:8px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line-2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:13px;font-weight:500}
+
+.note{font-size:13.5px;color:var(--fg-2);line-height:1.6;max-width:80ch}
+.note p{margin:0 0 10px}
+.note h3{margin:14px 0 6px;font-size:14px;color:var(--fg)}
+.note ul{margin:0 0 10px;padding-left:18px}
+
+@media (max-width:1200px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1000px){.g2,.g32,.drill{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side-col{border-right:0;border-bottom:1px solid var(--line)}
+  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:12px}
+  .side-foot,.nav-sep{display:none}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .nav a{padding:7px 10px}
+  .nav svg{display:none}
+  .top{position:static}
+  .seg-row{grid-template-columns:120px minmax(0,1fr) 100px}
+  .seg-p{display:none}
+  .lad{grid-template-columns:minmax(0,1fr) 110px}
+  .lad-track{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:520px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:12px 14px}
+  .kpi b{font-size:20px}
+  .f{flex:1 1 160px}
+  .f input{width:100%}
+  .hero{padding:18px}
+  .hero h2{font-size:21px}
+  .kv{grid-template-columns:minmax(0,1fr)}
+  .period{flex-wrap:wrap}
+}
+.sdd{position:absolute;left:0;top:calc(100% + 4px);min-width:360px;max-height:320px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.14);z-index:30;padding:4px}
+.sdd button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;padding:8px 10px;border:0;background:none;border-radius:6px;font:inherit;font-size:13px;cursor:pointer;color:inherit}
+.sdd button:hover,.sdd button.on{background:var(--surface-2)}
+.sdd small{color:var(--fg-3);white-space:nowrap;font-size:12px}
+.sdd .none{padding:10px;color:var(--fg-3);font-size:13px}
+/* дизайн v2: проще и понятнее */
+body{font-size:15px;line-height:1.5}
+.card,.period{box-shadow:none}
+.top{backdrop-filter:none;background:var(--bg)}
+.top-t h1{font-size:22px}
+.top-t p{font-size:13.5px}
+.nav a{font-size:14.5px;padding:10px 12px}
+.card-h h2{font-size:16px}
+.card-h p{font-size:13px}
+.kpi span{font-size:13.5px}
+.kpi b{font-size:26px}
+.kpi small{font-size:12.5px;line-height:1.4}
+table{font-size:14px}
+th{font-size:12.5px}
+.cs,.li-s,.li-r small,.hint{font-size:12.5px}
+.fgrp-l{text-transform:none;letter-spacing:0;font-size:13px;color:var(--fg-2)}
+.drill h4{text-transform:none;letter-spacing:0;font-size:13px}
+.segs{gap:8px}
+.seg-row{grid-template-columns:176px minmax(0,1fr) 120px 52px;padding:14px 8px}
+.seg-bar{height:12px}
+.seg-n{white-space:nowrap}
+.inds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ind{padding:16px 18px}
+.ind h3{font-size:14.5px}
+.ind-n b{font-size:24px}
+.ind-n span{font-size:12.5px}
+.badge,.pill,.bdg{font-size:12.5px}
+.why{font-size:14px}
+.kv{font-size:13.5px}
+@media (max-width:1000px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.seg-row{grid-template-columns:150px minmax(0,1fr) 100px}}
+@media (max-width:560px){.inds{grid-template-columns:minmax(0,1fr)}.kpis>:last-child:nth-child(odd){grid-column:1/-1}.kpi b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <div class="side-col"><aside class="side">
+    <div class="brand"><div class="brand-mark">KZ</div><div><b>Казцинк</b><span>Закупки</span></div></div>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#summary" data-v="summary"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>Сводка</a>
+      <a href="#structure" data-v="structure"><svg viewBox="0 0 24 24"><path d="M12 3v9l7 4"/><circle cx="12" cy="12" r="9"/></svg>Структура</a>
+      <a href="#suppliers" data-v="suppliers"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg>Поставщики</a>
+      <a href="#goods" data-v="goods"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>Товары</a>
+      <a href="#registry" data-v="registry"><svg viewBox="0 0 24 24"><path d="M8 4h11v16H8zM5 7v13h3M11 9h5M11 13h5M11 17h3"/></svg>Реестр</a>
+      <a href="#risks" data-v="risks"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 8v5M12 16h.01"/></svg>Риски</a>
+      <div class="nav-sep"></div>
+      <a href="#method" data-v="method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Методика</a>
+    </nav>
+    <div class="side-foot">Выгрузки SAP: поступления на склады и приёмка услуг, январь 2023 — октябрь 2026. Суммы в тенге без НДС.</div>
+  </aside></div>
+
+  <div class="main">
+    <header class="top">
+      <div class="top-t" id="top-t"></div>
+      <div class="period" role="group" aria-label="Период" id="period"></div>
+    </header>
+    <main class="content" id="view"><div class="loading">Загружаю данные…</div></main>
+  </div>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="p-title"></aside>
+<div class="toast" id="toast" hidden></div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(() => {
+'use strict';
+// ================= constants
+const SEGS = ['МТР', 'Оборудование и ОС', 'Сырьё', 'Услуги'];
+const SEGC = {'МТР': 'var(--c1)', 'Оборудование и ОС': 'var(--c2)', 'Сырьё': 'var(--c3)', 'Услуги': 'var(--c4)'};
+const SEGD = {
+  'МТР': 'Материалы, запчасти, топливо, химия: всё, что не сырьё и не оборудование.',
+  'Оборудование и ОС': 'Оборудование и основные средства: коды материалов на ZZ, ZF и F.',
+  'Сырьё': 'Концентраты, руда и полупродукты для переработки: коды материалов на CO, SY, RU.',
+  'Услуги': 'Ремонт, обслуживание, транспорт и прочие услуги — отдельная выгрузка приёмки услуг.'
+};
+const GRPD = {'МТР': 'Группы — по коду КПВЭД из справочника характеристик материалов.', 'Оборудование и ОС': 'Группы — по коду КПВЭД из справочника характеристик материалов.', 'Сырьё': 'Группы — по металлу, за который платят (Au, Ag, Zn, Cu, Pb), по названию позиции в SAP.', 'Услуги': 'Группы — по виду услуги, собраны по названию позиции в SAP.', '': 'МТР и оборудование — группы КПВЭД, сырьё — по металлу, услуги — по виду.'};
+const YEARS = ['2023', '2024', '2025', '2026'];
+const PERIODS = [['all', '2023–2026'], ['2023', '2023'], ['2024', '2024'], ['2025', '2025'], ['2026', '2026']];
+const PLABEL = {all: 'январь 2023 — октябрь 2026', 2023: '2023 год', 2024: '2024 год', 2025: '2025 год', 2026: 'январь — октябрь 2026'};
+// potential savings vs the lowest price, whole base (all materials), млрд ₸, and comparable volume
+const SAVE_TOT = {all: [48.28, 554.3], 2023: [19.5, 227.3], 2024: [9.15, 137.7], 2025: [11.6, 117.5], 2026: [8.03, 71.9]};
+// risk cases per period: [all cases, high level]
+const RISK_TOT = {all: [14296, 1836], 2023: [6974, 609], 2024: [6836, 504], 2025: [6635, 486], 2026: [5690, 349]};
+const BE = {'1000': 'Казцинк', '3110': 'ЖГОК', '3120': 'АТК', '4610': 'Казцинк-Темиртранс', '4620': 'Казцинк-Энерго'};
+const IND = {
+  late: {t: 'После окончания договора', s: 'Поступление проведено позже даты окончания действия договора.', obj: 'Договор', amt: 'Сумма поступлений после окончания'},
+  early: {t: 'До начала договора', s: 'Поступление проведено раньше даты начала действия договора.', obj: 'Договор', amt: 'Сумма поступлений до начала'},
+  ds: {t: 'Рост суммы по ДС', s: 'Сумма договора с допсоглашениями выросла в 1,5 раза и больше. Только договоры в тенге.', obj: 'Договор', amt: 'Прирост суммы'},
+  over: {t: 'Сверх суммы договора', s: 'Поступило больше суммы договора с допсоглашениями более чем на 5%. Только договоры в тенге.', obj: 'Договор', amt: 'Превышение'},
+  single: {t: 'Единственный поставщик', s: 'Материал закупали 10 раз и больше, минимум в двух годах, всегда у одного поставщика.', obj: 'Материал', amt: 'Объём закупок'},
+  price: {t: 'Цена выше медианы', s: 'Цена минимум в 2 раза выше медианы того же материала за год.', obj: 'Материал', amt: 'Переплата к медиане'},
+  urgent: {t: 'Аварийные заявки', s: 'Поступления по аварийным заявкам на МТР (вид NB02).', obj: 'Заказ', amt: 'Сумма поступлений'}
+};
+const HIDDEN_IND = new Set(['over']); // индикаторы, скрытые в прототипе
+const ORDER = ['late', 'early', 'ds', 'over', 'single', 'price', 'urgent'].filter((id) => !HIDDEN_IND.has(id));
+const LV = {hi: 'Высокий', mid: 'Средний', lo: 'Низкий'};
+
+// ================= helpers
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const svgEl = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const nf0 = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 0});
+const nf1 = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const nf2 = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 2});
+const f0 = (v) => nf0.format(v || 0);
+const pct = (v) => nf1.format(v) + '%';
+const money = (mln) => {
+  if (mln == null || isNaN(mln)) return '—';
+  const a = Math.abs(mln);
+  if (a >= 1e6) return nf1.format(mln / 1e6) + ' трлн ₸';
+  if (a >= 1e3) return nf1.format(mln / 1e3) + ' млрд ₸';
+  if (a >= 1) return nf1.format(mln) + ' млн ₸';
+  if (a > 0) return nf0.format(mln * 1e3) + ' тыс ₸';
+  return '0 ₸';
+};
+const price = (p) => (p == null ? '—' : (p >= 1000 ? nf0.format(p) : nf2.format(p)) + ' ₸');
+const UNL = {'Г': 'г', 'КГ': 'кг', 'Т': 'т', 'ТМС': 'т (ТМС)', 'ШТ': 'шт', 'Л': 'л', 'М': 'м', 'М2': 'м²', 'М3': 'м³', 'ПАР': 'пар', 'РУЛ': 'рулон'};
+const UNF = {'Г': 'грамм', 'КГ': 'килограмм', 'Т': 'тонна', 'ТМС': 'тонна (ТМС)', 'ШТ': 'штука', 'Л': 'литр', 'М': 'метр', 'М2': 'кв. метр', 'М3': 'куб. метр', 'ПАР': 'пара', 'РУЛ': 'рулон'};
+const unL = (u) => (u ? UNL[u] || u : 'ед.');
+const unF = (u) => (u ? (UNF[u] ? UNF[u] + ' (в SAP: ' + u + ')' : u) : '—');
+const priceU = (p, un) => (p == null ? '—' : price(p) + ' / ' + unL(un));
+const beName = (b) => (BE[b] || 'БЕ ' + b);
+const plural = (n, a, b, c) => { n = Math.abs(n) % 100; const m = n % 10; return n > 10 && n < 20 ? c : m === 1 ? a : m >= 2 && m <= 4 ? b : c; };
+const yk = (yr) => (yr === 'all' ? 's' : 's' + yr.slice(2));
+const vk = (yr) => (yr === 'all' ? 'v' : 'v' + yr.slice(2));
+const sw = (seg) => { const i = el('i', 'sw'); i.style.background = SEGC[seg] || 'var(--fg-4)'; return i; };
+
+function parseCSV(text) {
+  const out = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f); out.push(row); row = []; f = ''; }
+    else if (c !== '\r') f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); out.push(row); }
+  const h = out.shift();
+  return out.filter((r) => r.length === h.length).map((r) => Object.fromEntries(h.map((k, i) => [k, r[i]])));
+}
+const NUMK = new Set(['sum_mln', 'lines', 'n_sup', 'n_mat', 'n_po', 'n_pl', 's', 's23', 's24', 's25', 's26', 'v', 'v23', 'v24', 'v25', 'v26', 'n_dog', 'n_codes', 'n', 'amt', 'base', 'ndays', 'ratio', 'id', 'sc', 'a', 'a23', 'a24', 'a25', 'a26', 'n23', 'n24', 'n25', 'n26', 'np', 'nz', 'rk', 'rkh']);
+const cache = {};
+// Загрузка данных: на сайте — fetch, в скачанной версии (file://) — через data/*.js
+const kzWait = {};
+window.__kzData = (p, t) => { const w = kzWait[p]; if (w) { delete kzWait[p]; w(t); } };
+let kzPack = null;
+function packText(path) {
+  if (!kzPack) kzPack = (async () => {
+    const b64 = document.getElementById('kzpack').textContent.replace(/\s+/g, ''); const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    if (typeof DecompressionStream === 'undefined') throw new Error('Браузер устарел — откройте файл в свежем Chrome, Edge, Firefox или Safari');
+    return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  })();
+  return kzPack.then((m) => { if (!(path in m)) throw new Error(path); return m[path]; });
+}
+function getText(path) {
+  if (document.getElementById('kzpack')) return packText(path);
+  if (location.protocol !== 'file:') return fetch(path).then((r) => { if (!r.ok) throw new Error(path); return r.text(); });
+  return new Promise((res, rej) => { kzWait[path] = res; const s = document.createElement('script'); s.src = 'data/' + path + '.js'; s.onerror = () => { delete kzWait[path]; rej(new Error(path)); }; s.onload = () => { if (kzWait[path]) { delete kzWait[path]; rej(new Error(path)); } s.remove(); }; document.head.append(s); });
+}
+const getJSON = (path) => getText(path).then((t) => JSON.parse(t));
+function csv(name) {
+  if (!cache[name]) cache[name] = getText(name + '.csv').then((t) => parseCSV(t).map((r) => { for (const k in r) if (NUMK.has(k)) r[k] = r[k] === '' ? null : +r[k]; return r; }).filter((r) => name !== 'cases' || !HIDDEN_IND.has(r.ind)));
+  return cache[name];
+}
+const hcode = (code) => { let s = 0; for (const ch of code) s += ch.codePointAt(0); return s % 16; };
+function shard(kind, code) {
+  const key = kind + '/' + hcode(code);
+  if (!cache[key]) cache[key] = getJSON(key + '.json');
+  return cache[key].then((d) => d[code] || null);
+}
+
+function gxLoad(key) {
+  if (!cache.gxi) cache.gxi = getJSON('gx/index.json');
+  return cache.gxi.then((idx) => { const f = idx[key]; if (!f) return {g: [], s: []}; const ck = 'gx/' + f; if (!cache[ck]) cache[ck] = getJSON(ck + '.json'); return cache[ck].then((d) => d[key] || {g: [], s: []}); });
+}
+const SKS = ['s', 's23', 's24', 's25', 's26'], VKS = ['v', 'v23', 'v24', 'v25', 'v26'];
+const grpSplit = (key) => { const i = key.indexOf('|'); return [key.slice(0, i), key.slice(i + 1)]; };
+function gxGoods(key, d, goods) {
+  const [seg, grp] = grpSplit(key); const pi = state.yr === 'all' ? 0 : YEARS.indexOf(state.yr) + 1; const by = new Map(goods.map((g) => [g.code, g]));
+  return d.g.map((x) => { const o = {code: x[0], name: x[1], un: x[2], seg, grp, n_sup: x[8 + pi], n_po: x[13 + pi]}; SKS.forEach((k, i) => { o[k] = x[3 + i] || 0; }); const g = by.get(x[0]); o.page = !!g; VKS.forEach((k) => { o[k] = g ? g[k] : 0; }); return o; });
+}
+function gxSups(key, d, sups) {
+  const [seg, grp] = grpSplit(key); const pi = state.yr === 'all' ? 0 : YEARS.indexOf(state.yr) + 1; const by = new Set(sups.map((s) => s.code));
+  return d.s.map((x) => { const o = {code: x[0], name: x[1], bin: x[2], res: x[3], seg, grp, n_mat: x[9 + pi], n_po: x[14 + pi], page: by.has(x[0])}; SKS.forEach((k, i) => { o[k] = x[4 + i] || 0; }); return o; });
+}
+function grpChip() {
+  const [seg, grp] = grpSplit(state.grp); const c = el('div', 'chip'); c.append(sw(seg), el('span', '', 'Группа: ' + grp)); c.title = grp;
+  const x = el('button', '', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Снять фильтр группы'); x.addEventListener('click', () => { state.grp = ''; state.shown = 50; state.sort = ''; render(); }); c.append(x); return c;
+}
+
+// tooltip
+const tipEl = $('#tip');
+function tip(target, html) {
+  target.addEventListener('mouseenter', () => { tipEl.replaceChildren(...html()); tipEl.hidden = false; });
+  target.addEventListener('mousemove', (e) => { const w = tipEl.offsetWidth; tipEl.style.left = Math.min(e.clientX + 14, innerWidth - w - 10) + 'px'; tipEl.style.top = (e.clientY + 14) + 'px'; });
+  target.addEventListener('mouseleave', () => { tipEl.hidden = true; });
+}
+const tl = (...lines) => lines.map((l, i) => { const d = el('div', '', l); if (!i) d.style.fontWeight = '600'; return d; });
+
+// ================= state & routing
+const state = {yr: 'all', seg: '', res: '', q: '', sort: '', dir: -1, shown: 50, grpOpen: '', grp: '', grpNext: '', gSave: false, rInd: '', rLvl: '', rBe: '', rSup: '', dSt: '', dBe: '', dRk: '', dSup: '', qNext: '', from: ''};
+try { const y = localStorage.getItem('kz-yr'); if (y && PERIODS.some((p) => p[0] === y)) state.yr = y; } catch (e) {}
+const VIEWS = {summary: 'Сводка', structure: 'Структура', savings: 'Экономия', suppliers: 'Поставщики', goods: 'Товары', risks: 'Риски', registry: 'Реестр закупок', method: 'Методика'};
+let route = {v: 'summary', code: ''};
+function parseHash() {
+  const h = decodeURIComponent((location.hash || '').slice(1));
+  if (h.startsWith('s-')) return {v: 'sup', code: h.slice(2)};
+  if (h.startsWith('g-')) return {v: 'good', code: h.slice(2)};
+  if (h === 'savings') { state.gSave = true; return {v: 'goods', code: ''}; }
+  return {v: VIEWS[h] ? h : 'summary', code: ''};
+}
+function go(hash) { if (location.hash === '#' + hash) render(); else location.hash = hash; }
+function openSup(code) { state.from = location.hash; go('s-' + code); }
+function openGood(code) { state.from = location.hash; go('g-' + code); }
+window.addEventListener('hashchange', () => { const nr = parseHash(); const keep = nr.v === route.v && !nr.code; if (!keep) { state.shown = 50; state.grpOpen = ''; if (!nr.code) { state.q = ''; state.sort = ''; } } if (state.qNext) { state.q = state.qNext; state.qNext = ''; }
+  if (state.grpNext) { state.grp = state.grpNext; state.grpNext = ''; state.seg = ''; } else if ((nr.v === 'goods' || nr.v === 'suppliers') && route.v !== 'good' && route.v !== 'sup' && route.v !== nr.v) state.grp = '';
+  route = nr; render(); window.scrollTo(0, 0); });
+
+function setTop(title, sub, back) {
+  const t = $('#top-t'); t.replaceChildren();
+  if (back) { const b = el('button', 'back', '← ' + back[0]); b.type = 'button'; b.addEventListener('click', () => { if (state.from && history.length > 1) history.back(); else go(back[1]); }); t.append(b); }
+  t.append(el('h1', '', title)); if (sub) t.append(el('p', '', sub));
+  document.querySelectorAll('.nav a').forEach((a) => { const on = a.dataset.v === route.v || (route.v === 'sup' && a.dataset.v === 'suppliers') || (route.v === 'good' && a.dataset.v === 'goods'); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+function periodBar() {
+  const p = $('#period'); p.replaceChildren(); p.hidden = route.v === 'method';
+  PERIODS.forEach(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(state.yr === k)); b.addEventListener('click', () => { state.yr = k; state.shown = 50; try { localStorage.setItem('kz-yr', k); } catch (e) {} render(); }); p.append(b); });
+}
+const periodText = () => 'Период: ' + PLABEL[state.yr];
+
+let seq = 0;
+function render() {
+  const my = ++seq; const v = $('#view');
+  periodBar();
+  const done = (fn) => (...a) => { if (my === seq) fn(...a); };
+  const fail = done(() => v.replaceChildren(el('div', 'empty', 'Не удалось загрузить данные. Обновите страницу.')));
+  const r = route.v;
+  if (r === 'summary') { setTop('Сводка', periodText()); Promise.all([csv('seg'), csv('month'), csv('goods'), csv('sups'), csv('cat')]).then(done(viewSummary)).catch(fail); }
+  else if (r === 'structure') { setTop('Структура', periodText() + '. Куда уходят деньги: сегменты, группы, товары и поставщики.'); Promise.all([csv('seg'), csv('cat'), csv('grp_good'), csv('grp_sup')]).then(done(viewStructure)).catch(fail); }
+  else if (r === 'savings') { setTop('Экономия', periodText() + '. Сколько можно было сэкономить, если покупать по лучшей цене.'); Promise.all([csv('goods'), csv('sups')]).then(done(viewSavings)).catch(fail); }
+  else if (r === 'suppliers') { setTop('Поставщики', periodText(), state.grp ? ['Структура', 'structure'] : null); const k = state.grp; (k ? Promise.all([csv('sups'), gxLoad(k)]).then(([s, d]) => gxSups(k, d, s)) : csv('sups')).then(done(viewSuppliers)).catch(fail); }
+  else if (r === 'goods') { setTop('Товары', periodText(), state.grp ? ['Структура', 'structure'] : null); const k = state.grp; (k ? Promise.all([csv('goods'), gxLoad(k)]).then(([g, d]) => gxGoods(k, d, g)) : csv('goods')).then(done(viewGoods)).catch(fail); }
+  else if (r === 'risks') { setTop('Риски', periodText() + '. Случаи, которые стоит проверить.'); csv('cases').then(done(viewRisks)).catch(fail); }
+  else if (r === 'registry') { setTop('Реестр закупок', periodText() + '. Все договоры, по которым были поступления на склады или приёмка услуг.'); Promise.all([csv('contracts'), csv('sups')]).then(done(viewRegistry)).catch(fail); }
+  else if (r === 'method') { setTop('Методика', 'Откуда данные и как считаются показатели'); viewMethod(); }
+  else if (r === 'sup') { setTop('Поставщик', periodText(), ['Поставщики', 'suppliers']); Promise.all([csv('sups'), shard('s', route.code)]).then(done(viewSup)).catch(fail); }
+  else if (r === 'good') { setTop('Товар', periodText(), ['Товары', 'goods']); Promise.all([csv('goods'), shard('g', route.code)]).then(done(viewGood)).catch(fail); }
+}
+
+// ================= shared UI
+function card(title, sub, right) {
+  const c = el('section', 'card'); const h = el('div', 'card-h'); const t = el('div');
+  t.append(el('h2', '', title)); if (sub) t.append(el('p', '', sub)); h.append(t); if (right) h.append(right); c.append(h);
+  const b = el('div', 'card-b'); c.append(b); return [c, b, h];
+}
+function clickable(node, fn) { node.classList.add('go'); node.tabIndex = 0; node.setAttribute('role', 'link'); node.addEventListener('click', fn); node.addEventListener('keydown', (e) => { if (e.key === 'Enter') fn(); }); }
+function kpi(label, value, sub, cls) { const k = el('div', 'card kpi' + (cls ? ' ' + cls : '')); k.append(el('span', '', label), el('b', 'num', value), el('small', '', sub || '')); return k; }
+function listRow(title, sub, right, rightSub, share, onClick) {
+  const r = el(onClick ? 'button' : 'div', 'li'); if (onClick) { r.type = 'button'; r.addEventListener('click', onClick); }
+  const l = el('div'); l.style.minWidth = '0'; l.append(el('div', 'li-t', title)); if (sub) l.append(el('div', 'li-s', sub));
+  const rr = el('div', 'li-r num'); rr.append(el('span', '', right)); if (rightSub) rr.append(el('small', '', rightSub));
+  r.append(l, rr);
+  if (share != null) { const b = el('div', 'li-bar'); const i = el('i'); i.style.width = Math.max(1, Math.min(100, share)) + '%'; b.append(i); r.append(b); }
+  return r;
+}
+function sortTable(cols, rows, opts) {
+  const tw = el('div', 'tw'); const tb = el('table'); const th = el('thead'); const tr = el('tr');
+  cols.forEach((c) => {
+    const cell = el('th', (c.r ? 'r ' : '') + (state.sort === c.k ? 'on' : ''));
+    if (c.sort) {
+      const b = el('button'); b.type = 'button'; b.append(document.createTextNode(c.t), el('span', 'ar', state.sort === c.k ? (state.dir < 0 ? '▼' : '▲') : '↕'));
+      b.addEventListener('click', () => { if (state.sort === c.k) state.dir = -state.dir; else { state.sort = c.k; state.dir = c.asc ? 1 : -1; } render(); });
+      cell.setAttribute('aria-sort', state.sort === c.k ? (state.dir < 0 ? 'descending' : 'ascending') : 'none');
+      cell.append(b);
+    } else cell.textContent = c.t;
+    tr.append(cell);
+  });
+  th.append(tr); tb.append(th);
+  const body = el('tbody');
+  rows.forEach((row) => {
+    const ok = opts.onRow && (!opts.canRow || opts.canRow(row)); const r = el('tr', ok ? 'go' : opts.onRow ? 'nopage' : ''); if (!ok && opts.onRow) r.title = 'Отдельной страницы у этой позиции нет'; if (ok) { r.tabIndex = 0; r.addEventListener('click', () => opts.onRow(row)); r.addEventListener('keydown', (e) => { if (e.key === 'Enter') opts.onRow(row); }); }
+    cols.forEach((c) => { const td = el('td', c.r ? 'r' : c.nw ? 'nw' : ''); const v = c.w(row); if (v instanceof Node) td.append(v); else td.textContent = v; r.append(td); });
+    body.append(r);
+  });
+  tb.append(body); tw.append(tb); return tw;
+}
+function sortRows(rows, cols, defKey) {
+  const k = state.sort && cols.find((c) => c.k === state.sort && c.sort) ? state.sort : defKey;
+  if (!state.sort || !cols.find((c) => c.k === state.sort)) { state.sort = defKey; state.dir = -1; }
+  const c = cols.find((x) => x.k === k);
+  return rows.slice().sort((a, b) => { const x = c.sort(a), y = c.sort(b); return (x < y ? -1 : x > y ? 1 : 0) * state.dir; });
+}
+function moreFoot(total) {
+  const ft = el('div', 't-foot'); ft.append(el('span', 'num', 'Показано ' + f0(Math.min(state.shown, total)) + ' из ' + f0(total)));
+  if (state.shown < total) { const m = el('button', 'btn', 'Показать ещё 50'); m.type = 'button'; m.addEventListener('click', () => { state.shown += 50; render(); }); ft.append(m); }
+  return ft;
+}
+function segTabs(withAll = true) {
+  const t = el('div', 'tabs'); const opts = (withAll ? [''] : []).concat(SEGS);
+  opts.forEach((s) => { const b = el('button'); b.type = 'button'; if (s) b.append(sw(s)); b.append(document.createTextNode(s || 'Все сегменты')); b.setAttribute('aria-pressed', String(state.seg === s)); b.addEventListener('click', () => { state.seg = s; state.shown = 50; state.grpOpen = ''; render(); }); t.append(b); });
+  return t;
+}
+function search(ph) {
+  const f = el('div', 'f'); const l = el('label', '', 'Поиск'); l.htmlFor = 'q'; const i = el('input'); i.id = 'q'; i.type = 'search'; i.placeholder = ph; i.value = state.q; i.autocomplete = 'off';
+  let t; i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { state.q = i.value; state.shown = 50; const pos = i.selectionStart; render(); requestAnimationFrame(() => { const n = $('#q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }); }, 220); });
+  f.append(l, i); return f;
+}
+
+// ================= charts
+function monthChart(rows, segs, opts = {}) {
+  // stacked columns by month
+  const months = Array.from(new Set(rows.map((r) => r.mon))).sort();
+  const by = new Map(months.map((m) => [m, {}]));
+  rows.forEach((r) => { by.get(r.mon)[r.seg] = (by.get(r.mon)[r.seg] || 0) + r.sum_mln; });
+  const tot = months.map((m) => segs.reduce((s, g) => s + (by.get(m)[g] || 0), 0));
+  const W = opts.w || 900, H = opts.h || 240, L = 54, B = 26, T = 8;
+  const mx = Math.max(1, ...tot); const step = niceStep(mx / 4); const top = Math.ceil(mx / step) * step;
+  const svg = svgEl('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opts.label || 'Объём по месяцам'});
+  for (let v = 0; v <= top + 1e-9; v += step) { const y = T + (H - T - B) * (1 - v / top); svg.append(svgEl('line', {x1: L, x2: W, y1: y, y2: y, class: 'grid'})); const tx = svgEl('text', {x: L - 8, y: y + 4, 'text-anchor': 'end'}); tx.textContent = shortMoney(v); svg.append(tx); }
+  const bw = (W - L) / months.length; const gap = Math.min(4, bw * 0.25);
+  months.forEach((m, i) => {
+    let y0 = H - B; const x = L + i * bw + gap / 2; const g = svgEl('g', {});
+    segs.forEach((s) => { const v = by.get(m)[s] || 0; if (!v) return; const h = (H - T - B) * v / top; y0 -= h; g.append(svgEl('rect', {x, y: y0, width: Math.max(1, bw - gap), height: Math.max(.5, h), fill: SEGC[s] || 'var(--accent)', rx: 1.5})); });
+    const hit = svgEl('rect', {x: L + i * bw, y: T, width: bw, height: H - T - B, fill: 'transparent'});
+    g.append(hit); svg.append(g);
+    tip(hit, () => tl(monthName(m), 'Всего: ' + money(tot[i]), ...segs.filter((s) => by.get(m)[s]).map((s) => s + ': ' + money(by.get(m)[s]))));
+    if (m.endsWith('-01') || months.length <= 12) { const tx = svgEl('text', {x: L + i * bw + bw / 2, y: H - 8, 'text-anchor': 'middle'}); tx.textContent = months.length <= 12 ? monthShort(m) : m.slice(0, 4); svg.append(tx); }
+  });
+  const w = el('div', 'chart'); w.append(svg); return w;
+}
+function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(x || 1))); const n = x / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+function shortMoney(mln) { if (mln >= 1e6) return nf1.format(mln / 1e6) + ' трлн'; if (mln >= 1e3) return nf0.format(mln / 1e3) + ' млрд'; return nf0.format(mln) + ' млн'; }
+const MN = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+const monthName = (m) => MN[+m.slice(5) - 1] + ' ' + m.slice(0, 4);
+const monthShort = (m) => MN[+m.slice(5) - 1].slice(0, 3);
+function setYear(y) { state.yr = y; state.shown = 50; try { localStorage.setItem('kz-yr', y); } catch (e) {} render(); }
+function yearBars(vals, sel, onPick) {
+  // vals: [[label, value]]
+  const W = 420, H = 150, B = 22, T = 18; const mx = Math.max(1, ...vals.map((v) => v[1]));
+  const svg = svgEl('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Объём по годам'});
+  const bw = W / vals.length;
+  vals.forEach(([lab, v], i) => {
+    const h = (H - T - B) * v / mx; const x = i * bw + bw * 0.18; const on = sel === 'all' || sel === lab;
+    svg.append(svgEl('rect', {x, y: H - B - h, width: bw * 0.64, height: Math.max(1, h), rx: 4, fill: on ? 'var(--accent)' : 'var(--bar)'}));
+    const t1 = svgEl('text', {x: i * bw + bw / 2, y: H - B - h - 6, 'text-anchor': 'middle'}); t1.textContent = v ? shortMoney(v) : '—'; svg.append(t1);
+    const t2 = svgEl('text', {x: i * bw + bw / 2, y: H - 6, 'text-anchor': 'middle'}); t2.textContent = lab + (lab === '2026' ? '*' : ''); if (sel === lab) t2.setAttribute('font-weight', '700'); svg.append(t2);
+    if (onPick) { const hit = svgEl('rect', {x: i * bw, y: 0, width: bw, height: H, fill: 'transparent', class: 'yb-hit', tabindex: 0, role: 'button', 'aria-label': (sel === lab ? 'Показать весь период' : 'Показать ' + lab + ' год')});
+      const pick = () => onPick(sel === lab ? 'all' : lab); hit.addEventListener('click', pick); hit.addEventListener('keydown', (e) => { if (e.key === 'Enter') pick(); });
+      const tt = svgEl('title', {}); tt.textContent = sel === lab ? 'Нажмите, чтобы вернуть весь период' : 'Нажмите, чтобы показать ' + lab + ' год'; hit.append(tt); svg.append(hit); }
+  });
+  const w = el('div', 'chart'); w.append(svg); return w;
+}
+function priceChart(month, un, yrSel) {
+  const pts = month.filter((m) => m[1] > 0);
+  if (pts.length < 2) return el('div', 'empty', 'Слишком мало поставок, чтобы показать динамику цены.');
+  const W = 900, H = 270, L = 70, B = 26, T = 24;
+  const all = [];
+  for (let y = 2023; y <= 2026; y++) for (let m = 1; m <= 12; m++) { const k = y + '-' + String(m).padStart(2, '0'); if (k <= '2026-10') all.push(k); }
+  const ix = new Map(all.map((k, i) => [k, i]));
+  const ps = pts.map((p) => p[1]).sort((a, b) => a - b); const med = ps[Math.floor(ps.length / 2)];
+  const inl = ps.filter((v) => v >= med / 4 && v <= med * 4); const lo = inl[0], hi = inl[inl.length - 1]; const out = pts.length - pts.filter((p) => p[1] >= lo && p[1] <= hi).length;
+  const pad = (hi - lo) * 0.15 || hi * 0.1; const y0 = Math.max(0, lo - pad), y1 = hi + pad;
+  const X = (k) => L + (W - L - 10) * ix.get(k) / (all.length - 1); const Y = (v) => T + (H - T - B) * (1 - (v - y0) / (y1 - y0));
+  const svg = svgEl('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Средняя цена по месяцам'});
+  if (yrSel !== 'all') { const a = X(yrSel + '-01'), b = X(yrSel === '2026' ? '2026-10' : yrSel + '-12'); svg.append(svgEl('rect', {x: a - 6, y: T, width: b - a + 12, height: H - T - B, fill: 'var(--accent-soft)', rx: 6})); }
+  const st = niceStep((y1 - y0) / 4);
+  for (let v = Math.ceil(y0 / st) * st; v <= y1; v += st) { const y = Y(v); svg.append(svgEl('line', {x1: L, x2: W, y1: y, y2: y, class: 'grid'})); const t = svgEl('text', {x: L - 8, y: y + 4, 'text-anchor': 'end'}); t.textContent = nf0.format(v); svg.append(t); }
+  ['2023', '2024', '2025', '2026'].forEach((y) => { const t = svgEl('text', {x: X(y + '-01'), y: H - 6, 'text-anchor': 'start'}); t.textContent = y; svg.append(t); });
+  { const t = svgEl('text', {x: L - 8, y: 12, 'text-anchor': 'end'}); t.textContent = '₸ / ' + unL(un); svg.append(t); }
+  const cl = (v) => Math.min(y1, Math.max(y0, v));
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(cl(p[1])).toFixed(1)).join(' ');
+  svg.append(svgEl('path', {d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-linejoin': 'round', opacity: .55}));
+  const qmax = Math.max(...pts.map((p) => p[2] || 0)) || 1;
+  pts.forEach((p) => {
+    const r = 3 + 6 * Math.sqrt((p[2] || 0) / qmax); const odd = p[1] < lo || p[1] > hi; const c = svgEl('circle', {cx: X(p[0]), cy: Y(cl(p[1])), r, fill: odd ? 'var(--fg-4)' : 'var(--accent)', stroke: 'var(--surface)', 'stroke-width': 1.5});
+    svg.append(c); tip(c, () => tl(monthName(p[0]), 'Средняя цена: ' + price(p[1]) + ' за ' + unL(un), 'Количество: ' + nf2.format(p[2]) + ' ' + unL(un), 'Сумма: ' + money(p[3])));
+  });
+  const w = el('div', 'chart'); w.append(svg);
+  if (out) w.append(el('p', 'hint', 'Серые точки у края — ' + out + ' ' + plural(out, 'месяц', 'месяца', 'месяцев') + ' с ценой, которая отличается от обычной больше чем в 4 раза. Скорее всего, в этих поставках другая единица измерения.'));
+  return w;
+}
+
+// ================= SUMMARY
+function viewSummary([seg, month, goods, sups, cat]) {
+  const v = $('#view'); v.replaceChildren();
+  const yr = state.yr; const S = (g) => seg.find((r) => r.yr === yr && r.seg === g) || {sum_mln: 0, n_sup: 0, n_mat: 0, n_po: 0, lines: 0, n_pl: 0};
+  const all = S('Все'); const sv = SAVE_TOT[yr];
+  const k = el('div', 'kpis');
+  const keyS = yk(yr); const top = sups.filter((s) => s[keyS] > 0).sort((p, q) => q[keyS] - p[keyS]);
+  const top10 = top.slice(0, 10).reduce((a, s) => a + s[keyS], 0);
+  // foreign suppliers: share of volume and count
+  const nonres = top.filter((s) => s.res !== 'РК'); const nrSum = nonres.reduce((a, s) => a + s[keyS], 0);
+  const yoyK = kpi('Нерезиденты', pct(all.sum_mln ? nrSum / all.sum_mln * 100 : 0), money(nrSum) + ' у ' + f0(nonres.length) + ' ' + plural(nonres.length, 'иностранного поставщика', 'иностранных поставщиков', 'иностранных поставщиков'));
+  const topK = kpi('Крупнейший поставщик', top[0] ? pct(top[0][keyS] / all.sum_mln * 100) : '—', top[0] ? top[0].name + ' · ' + money(top[0][keyS]) : '');
+  const rc = RISK_TOT[yr]; const riskK = kpi('Серьёзные риски', f0(rc[1]), 'поставки вне срока договора, рост суммы допсоглашениями, цена выше медианы и др.', 'risk'); clickable(riskK, () => { state.rLvl = 'hi'; go('risks'); });
+  if (top[0]) clickable(topK, () => openSup(top[0].code));
+  const volK = kpi('Объём закупок', money(all.sum_mln), 'товары, принятые на склады, и услуги'); clickable(volK, () => { state.seg = ''; go('structure'); });
+  clickable(yoyK, () => { state.seg = ''; state.res = 'nr'; go('suppliers'); });
+  const t10K = kpi('Доля 10 крупнейших', pct(all.sum_mln ? top10 / all.sum_mln * 100 : 0), 'поставщиков из ' + f0(all.n_sup) + ' за период'); clickable(t10K, () => { state.seg = ''; go('suppliers'); });
+  k.append(volK, yoyK, topK, t10K,
+    riskK);
+  v.append(k);
+  const g = el('div', 'g2');
+  const [c1, b1] = card('Сегменты', 'Нажмите на сегмент, чтобы увидеть, на что именно уходят деньги');
+  const segsL = el('div', 'segs'); const mx = Math.max(...SEGS.map((s) => S(s).sum_mln));
+  SEGS.map((s) => [s, S(s)]).sort((a, b) => b[1].sum_mln - a[1].sum_mln).forEach(([s, r]) => {
+    const b = el('button', 'seg-row'); b.type = 'button';
+    const n = el('span', 'seg-n'); n.append(sw(s), document.createTextNode(s));
+    const bar = el('span', 'seg-bar'); const i = el('i'); i.style.width = (all.sum_mln ? r.sum_mln / all.sum_mln * 100 : 0) + '%'; i.style.background = SEGC[s]; bar.append(i);
+    b.append(n, bar, el('span', 'seg-v num', money(r.sum_mln)), el('span', 'seg-p num', pct(all.sum_mln ? r.sum_mln / all.sum_mln * 100 : 0)));
+    b.addEventListener('click', () => { state.seg = s; go('structure'); });
+    tip(b, () => tl(s, SEGD[s], f0(r.n_sup) + ' поставщиков · ' + f0(r.n_mat) + ' позиций'));
+    segsL.append(b);
+  });
+  b1.append(segsL, el('p', 'hint', 'Поля «сегмент» в SAP нет. Услуги — это отдельная выгрузка, а сырьё и оборудование выделены по началу кода материала. Подробнее — в разделе «Методика».'));
+  g.append(c1);
+  const [c2, b2] = card('Закупки по месяцам', 'Сумма принятых товаров и услуг за каждый месяц');
+  const mrows = month.filter((m) => yr === 'all' || m.mon.startsWith(yr));
+  const dt = el('div', 'tabs dyn'); const chartBox = el('div');
+  const drawDyn = () => {
+    dt.replaceChildren();
+    [''].concat(SEGS).forEach((s) => { const b = el('button'); b.type = 'button'; if (s) b.append(sw(s)); b.append(document.createTextNode(s || 'Все')); b.setAttribute('aria-pressed', String((state.dynSeg || '') === s)); b.addEventListener('click', () => { state.dynSeg = s; drawDyn(); }); dt.append(b); });
+    const segs = state.dynSeg ? [state.dynSeg] : SEGS;
+    const tot = mrows.filter((m) => segs.includes(m.seg)).reduce((a, m) => a + m.sum_mln, 0);
+    chartBox.replaceChildren(el('p', 'hint num', (state.dynSeg || 'Все сегменты') + ' за период: ' + money(tot)), monthChart(mrows.filter((m) => segs.includes(m.seg)), segs, {w: 560, h: 290}));
+  };
+  drawDyn();
+  b2.append(dt, chartBox);
+  g.append(c2); v.append(g);
+  const g2 = el('div', 'g2'); const key = yk(yr);
+  const [c3, b3] = card('Крупнейшие поставщики', 'Больше всего закупок за период', linkBtn('Все поставщики', () => go('suppliers')));
+  const ts = sups.filter((s) => s[key] > 0).sort((a, b) => b[key] - a[key]).slice(0, 10); const tmx = ts[0] ? ts[0][key] : 1;
+  const l3 = el('div', 'lst'); ts.forEach((s) => l3.append(listRow(s.name, s.seg + (s.grp && s.grp !== s.seg ? ' · ' + trimGrp(s.grp) : ''), money(s[key]), pct(s[key] / all.sum_mln * 100) + ' от всего', s[key] / tmx * 100, () => openSup(s.code))));
+  b3.append(l3); g2.append(c3);
+  const [c4, b4] = card('Крупнейшие товары и услуги', 'Больше всего закупок за период', linkBtn('Все товары', () => go('goods')));
+  const tg = goods.filter((x) => x[key] > 0).sort((a, b) => b[key] - a[key]).slice(0, 10); const gmx = tg[0] ? tg[0][key] : 1;
+  const l4 = el('div', 'lst'); tg.forEach((x) => l4.append(listRow(x.name, x.seg + ' · ' + x.code, money(x[key]), x.n_sup + ' ' + plural(x.n_sup, 'поставщик', 'поставщика', 'поставщиков'), x[key] / gmx * 100, () => openGood(x.code))));
+  b4.append(l4); g2.append(c4); v.append(g2);
+}
+function linkBtn(t, fn) { const b = el('button', 'btn', t); b.type = 'button'; b.addEventListener('click', fn); return b; }
+const trimGrp = (g) => (g.length > 48 ? g.slice(0, 46) + '…' : g);
+
+// ================= STRUCTURE
+function viewStructure([seg, cat, gg, gs]) {
+  const v = $('#view'); v.replaceChildren();
+  const yr = state.yr; const sg = state.seg;
+  const ctrl = el('div', 'ctrl'); ctrl.append(segTabs()); v.append(ctrl);
+  const segRow = seg.find((r) => r.yr === yr && r.seg === (sg || 'Все')) || {sum_mln: 0, n_sup: 0, n_mat: 0, n_po: 0};
+  const k = el('div', 'kpis'); k.style.gridTemplateColumns = 'repeat(auto-fit,minmax(180px,1fr))';
+  k.append(kpi('Объём', money(segRow.sum_mln), sg || 'все сегменты'), kpi('Поставщиков', f0(segRow.n_sup)), kpi('Товаров и услуг', f0(segRow.n_mat), 'разных позиций, которые закупали'), kpi('Заказов', f0(segRow.n_po), 'заказов на поставку в SAP'));
+  v.append(k);
+  const rows = cat.filter((r) => r.yr === yr && (!sg || r.seg === sg)).sort((a, b) => b.sum_mln - a.sum_mln);
+  const tot = rows.reduce((s, r) => s + r.sum_mln, 0);
+  const [c, b] = card('Группы товаров и услуг', (sg ? SEGD[sg] + ' ' : '') + GRPD[sg] + ' Нажмите на группу — откроются главные товары и поставщики.');
+  b.style.padding = '0';
+  const tw = el('div', 'tw'); const tb = el('table'); const th = el('thead'); const tr = el('tr');
+  ['Группа', 'Сегмент', 'Объём', 'Доля', 'Поставщиков', 'Товаров', 'Заказов'].forEach((t, i) => { const h = el('th', i >= 2 ? 'r' : '', t); if (i === 5) h.title = 'Сколько разных товаров/услуг закупали в группе'; if (i === 6) h.title = 'Сколько раз заказывали (заказы на поставку в SAP)'; tr.append(h); });
+  th.append(tr); tb.append(th); const body = el('tbody');
+  rows.slice(0, state.shown).forEach((r) => {
+    const id = r.seg + '|' + r.grp; const open = state.grpOpen === id;
+    const row = el('tr', 'go' + (open ? ' grp-open' : '')); row.tabIndex = 0; row.setAttribute('aria-expanded', String(open));
+    const t1 = el('td'); t1.append(el('div', 'cm clip', (open ? '▾ ' : '▸ ') + r.grp)); row.append(t1);
+    const t2 = el('td', 'nw'); const p = el('span', 'pill'); p.append(sw(r.seg), document.createTextNode(r.seg)); t2.append(p); row.append(t2);
+    row.append(el('td', 'r num', money(r.sum_mln)));
+    const t4 = el('td', 'r'); const sh = el('div', 'share num'); const bar = el('i'); bar.style.width = Math.max(2, r.sum_mln / (rows[0].sum_mln || 1) * 70) + 'px'; sh.append(bar, el('span', '', pct(tot ? r.sum_mln / tot * 100 : 0))); t4.append(sh); row.append(t4);
+    row.append(el('td', 'r num', f0(r.n_sup)), el('td', 'r num', f0(r.n_mat)), el('td', 'r num', f0(r.n_po)));
+    const toggle = () => { state.grpOpen = open ? '' : id; render(); };
+    row.addEventListener('click', toggle); row.addEventListener('keydown', (e) => { if (e.key === 'Enter') toggle(); });
+    body.append(row);
+    if (open) {
+      const dr = el('tr', 'grp-open'); const td = el('td'); td.colSpan = 7; const d = el('div', 'drill');
+      const gL = gg.filter((x) => x.yr === yr && x.seg === r.seg && x.grp === r.grp); const sL = gs.filter((x) => x.yr === yr && x.seg === r.seg && x.grp === r.grp);
+      const restLine = (n, shown, rest, word) => { if (n <= shown) return null; const m = el('div', 'li-s', 'И ещё ' + f0(n - shown) + ' ' + word + ' на ' + money(Math.max(0, rest)) + ' (' + pct(r.sum_mln ? Math.max(0, rest) / r.sum_mln * 100 : 0) + ' группы)'); m.style.padding = '8px 12px 0'; return m; };
+      const a = el('div'); a.append(el('h4', '', 'Крупнейшие товары · ' + gL.length + ' из ' + f0(r.n_mat))); const la = el('div', 'lst'); const amx = gL[0] ? gL[0].s : 1;
+      gL.forEach((x) => la.append(listRow(x.name, x.code, money(x.s), pct(x.s / r.sum_mln * 100) + ' группы', x.s / amx * 100, () => openGood(x.code)))); a.append(la);
+      const ra = restLine(r.n_mat, gL.length, r.sum_mln - gL.reduce((s, x) => s + x.s, 0), 'товаров'); if (ra) a.append(ra);
+      const ma = el('div', 'drill-more'); ma.append(linkBtn('Все товары группы →', () => { state.grpNext = id; state.from = location.hash; go('goods'); })); a.append(ma);
+      const bb = el('div'); bb.append(el('h4', '', 'Крупнейшие поставщики · ' + sL.length + ' из ' + f0(r.n_sup))); const lb = el('div', 'lst'); const bmx = sL[0] ? sL[0].s : 1;
+      sL.forEach((x) => lb.append(listRow(x.supn, x.sup, money(x.s), pct(x.s / r.sum_mln * 100) + ' группы', x.s / bmx * 100, () => openSup(x.sup)))); bb.append(lb);
+      const rb = restLine(r.n_sup, sL.length, r.sum_mln - sL.reduce((s, x) => s + x.s, 0), 'поставщиков'); if (rb) bb.append(rb);
+      const mb = el('div', 'drill-more'); mb.append(linkBtn('Все поставщики группы →', () => { state.grpNext = id; state.from = location.hash; go('suppliers'); })); bb.append(mb);
+      d.append(a, bb); td.append(d); dr.append(td); body.append(dr);
+    }
+  });
+  tb.append(body); tw.append(tb); b.append(tw);
+  if (!rows.length) b.append(el('div', 'empty', 'Нет закупок за выбранный период.'));
+  c.append(moreFoot(rows.length)); v.append(c);
+}
+
+// ================= SAVINGS
+function viewSavings([goods, sups]) {
+  const v = $('#view'); v.replaceChildren();
+  const yr = state.yr; const key = vk(yr), sk = yk(yr); const sv = SAVE_TOT[yr];
+  const gl = goods.filter((g) => g[key] > 0).sort((a, b) => b[key] - a[key]);
+  const k = el('div', 'kpis'); k.style.gridTemplateColumns = 'repeat(auto-fit,minmax(200px,1fr))';
+  k.append(kpi('Можно было сэкономить', money(sv[0] * 1e3), 'если брать по лучшей цене', 'save'), kpi('Сопоставимые закупки', money(sv[1] * 1e3), 'МТР и оборудование с 2+ поставщиками'),
+    kpi('Доля переплаты', pct(sv[0] / sv[1] * 100), 'от сопоставимых закупок'), kpi('Товаров с разницей в цене', f0(gl.length) + (gl.length >= 2000 ? '+' : ''), 'в списке ниже'));
+  v.append(k);
+  const [c0, b0] = card('Как считается экономия');
+  const n = el('div', 'note'); n.append(el('p', '', 'Берём один и тот же товар в одной единице измерения за один год. Если его покупали у двух и больше поставщиков, находим самую низкую среднюю цену среди них — это «лучшая цена». Экономия — сколько бы сэкономили, если бы весь объём купили по ней.'),
+    el('p', '', 'Это оценка по ценам, которые Казцинк уже платил. Разница может объясняться качеством, сроком, объёмом партии или доставкой. Рыночных цен из открытых источников пока нет — их можно добавить, когда появится источник. Сырьё и услуги не считаем: у сырья цена привязана к бирже, у услуг нет цены за единицу.'));
+  b0.append(n); v.append(c0);
+  const g = el('div'); g.style.cssText = 'display:flex;flex-direction:column;gap:18px';
+  const [c1, b1] = card('Товары с возможной экономией', 'Где больше всего можно сэкономить'); b1.style.padding = '0';
+  const cols = [
+    {k: 'name', t: 'Товар', w: (x) => { const d = el('div'); d.append(el('div', 'cm clip', x.name), el('div', 'cs', x.code + ' · ' + (x.un || '—'))); return d; }},
+    {k: 's', t: 'Объём', r: 1, w: (x) => money(x[sk])},
+    {k: 'v', t: 'Экономия', r: 1, w: (x) => { const d = el('div'); d.append(el('div', 'save-t num', money(x[key])), el('div', 'cs num', x[sk] ? pct(x[key] / x[sk] * 100) + ' объёма' : '')); return d; }}
+  ];
+  b1.append(sortTableSimple(cols, gl.slice(0, state.shown), (x) => openGood(x.code)));
+  c1.append(moreFoot(gl.length)); g.append(c1);
+  const sl = sups.filter((s) => s[key] > 0).sort((a, b) => b[key] - a[key]).slice(0, 30);
+  const [c2, b2] = card('Поставщики с переплатой', 'У кого покупали дороже лучшей цены'); b2.style.padding = '0';
+  const cols2 = [
+    {k: 'name', t: 'Поставщик', w: (x) => { const d = el('div'); d.append(el('div', 'cm clip', x.name), el('div', 'cs', x.seg)); return d; }},
+    {k: 's', t: 'Объём', r: 1, w: (x) => money(x[sk])},
+    {k: 'v', t: 'Переплата', r: 1, w: (x) => el('span', 'save-t num', money(x[key]))}
+  ];
+  b2.append(sortTableSimple(cols2, sl, (x) => openSup(x.code)));
+  g.append(c2); v.append(g);
+}
+function sortTableSimple(cols, rows, onRow) { return sortTable(cols.map((c) => ({...c, sort: null})), rows, {onRow}); }
+
+// ================= SUPPLIERS LIST
+function viewSuppliers(sups) {
+  const v = $('#view'); v.replaceChildren(); const yr = state.yr; const key = yk(yr), skv = vk(yr);
+  const G = !!state.grp; const ctrl = el('div', 'ctrl'); ctrl.append(search('Название, БИН или код'), G ? grpChip() : segTabs());
+  const rt = el('div', 'tabs'); [['', 'Все'], ['rk', 'Резиденты РК'], ['nr', 'Нерезиденты']].forEach(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String((state.res || '') === k)); b.addEventListener('click', () => { state.res = k; state.shown = 50; render(); }); rt.append(b); });
+  const grpBox = (label, node) => { const g = el('div', 'fgrp'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', label); g.append(el('span', 'fgrp-l', label), node); return g; };
+  const segNode = ctrl.lastChild; segNode.remove(); ctrl.append(grpBox(G ? 'Группа' : 'Сегмент', segNode));
+  ctrl.append(grpBox('Резидентство', rt)); v.append(ctrl);
+  const q = state.q.trim().toLowerCase();
+  let rows = sups.filter((s) => s[key] > 0 && (G || !state.seg || s.seg === state.seg) && (!state.res || (state.res === 'nr') === (s.res !== 'РК')) && (!q || (s.name + ' ' + s.bin + ' ' + s.code).toLowerCase().includes(q)));
+  const cols = [
+    {k: 'name', t: 'Поставщик', asc: 1, sort: (s) => s.name, w: (s) => { const d = el('div'); d.append(el('div', 'cm clip', s.name), el('div', 'cs', (s.bin ? 'БИН ' + s.bin : 'без БИН') + ' · ' + s.res)); return d; }},
+    {k: 'seg', t: 'Сегмент', asc: 1, nw: 1, sort: (s) => s.seg, w: (s) => { const p = el('span', 'pill'); p.append(sw(s.seg), document.createTextNode(s.seg)); return p; }},
+    {k: 'sum', t: 'Объём', r: 1, sort: (s) => s[key], w: (s) => money(s[key])},
+    {k: 'mat', t: 'Позиций', r: 1, sort: (s) => s.n_mat, w: (s) => f0(s.n_mat)},
+    {k: 'pl', t: 'Площадок', r: 1, sort: (s) => s.n_pl, w: (s) => f0(s.n_pl)},
+    {k: 'v', t: 'Переплата', r: 1, sort: (s) => s[skv] || 0, w: (s) => (s[skv] > 0 ? el('span', 'save-t num', money(s[skv])) : '—')}
+  ];
+  if (G) { const tot = rows.reduce((a, s) => a + s[key], 0) || 1; cols.splice(1, 1); cols.splice(2, cols.length - 2,
+    {k: 'sh', t: 'Доля группы', r: 1, sort: (s) => s[key], w: (s) => pct(s[key] / tot * 100)},
+    {k: 'mat', t: 'Товаров', r: 1, sort: (s) => s.n_mat, w: (s) => f0(s.n_mat)},
+    {k: 'po', t: 'Заказов', r: 1, sort: (s) => s.n_po, w: (s) => f0(s.n_po)}); }
+  rows = sortRows(rows, cols, 'sum');
+  const [c, b] = card(f0(rows.length) + ' ' + plural(rows.length, 'поставщик', 'поставщика', 'поставщиков'), G ? 'Все поставщики группы за период. Нажмите на поставщика, чтобы открыть его страницу (серые — мелкие, без отдельной страницы).' : 'Нажмите на поставщика, чтобы открыть его страницу. В списке 1 000 крупнейших — это 99% объёма.'); b.style.padding = '0';
+  if (!rows.length) b.append(el('div', 'empty', 'Никого не нашлось. Попробуйте другой запрос или период.'));
+  else b.append(sortTable(cols, rows.slice(0, state.shown), {onRow: (s) => openSup(s.code), canRow: G ? (s) => s.page : null}));
+  c.append(moreFoot(rows.length)); v.append(c);
+}
+
+// ================= GOODS LIST
+function viewGoods(goods) {
+  const v = $('#view'); v.replaceChildren(); const yr = state.yr; const key = yk(yr), skv = vk(yr);
+  const G = !!state.grp, SV = state.gSave; const ctrl = el('div', 'ctrl'); ctrl.append(search('Название или код товара'), G ? grpChip() : segTabs());
+  const mt = el('div', 'tabs'); [[false, 'Все товары'], [true, 'Где можно сэкономить']].forEach(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(SV === k)); b.addEventListener('click', () => { state.gSave = k; state.sort = ''; state.shown = 50; render(); }); mt.append(b); });
+  ctrl.append(mt); v.append(ctrl);
+  const q = state.q.trim().toLowerCase();
+  let rows = goods.filter((g) => g[key] > 0 && (!SV || g[skv] > 0) && (G || !state.seg || g.seg === state.seg) && (!q || (g.name + ' ' + g.code).toLowerCase().includes(q)));
+  if (SV) {
+    const sv = SAVE_TOT[yr]; const sumV = rows.reduce((a, g) => a + g[skv], 0); const totV = G || state.seg || q ? sumV : sv[0] * 1e3; const totS = rows.reduce((a, g) => a + g[key], 0);
+    const k = el('div', 'kpis'); k.style.gridTemplateColumns = 'repeat(auto-fit,minmax(200px,1fr))';
+    k.append(kpi('Можно было сэкономить', money(totV), 'если покупать по лучшей цене', 'save'), kpi('Товаров с переплатой', f0(rows.length), G ? 'в этой группе' : state.seg ? 'в сегменте ' + state.seg : 'МТР и оборудование'),
+      kpi('Доля переплаты', pct(totS ? sumV / totS * 100 : 0), 'от объёма этих товаров'));
+    v.append(k);
+    v.append(el('p', 'hint', 'Как считаем: берём товар в одной единице измерения за один год. Если его покупали у двух и больше поставщиков, самая низкая средняя цена среди них — «лучшая цена». Экономия — сколько сэкономили бы, если бы весь объём купили по ней. Это оценка по ценам, которые Казцинк уже платил; разница может объясняться качеством, сроком или доставкой. Сырьё и услуги не считаем.'));
+  }
+  const cols = [
+    {k: 'name', t: 'Товар', asc: 1, sort: (g) => g.name, w: (g) => { const d = el('div'); d.append(el('div', 'cm clip', g.name), el('div', 'cs', g.code + ' · ' + (g.un || '—') + ' · ' + trimGrp(g.grp))); return d; }},
+    {k: 'seg', t: 'Сегмент', asc: 1, nw: 1, sort: (g) => g.seg, w: (g) => { const p = el('span', 'pill'); p.append(sw(g.seg), document.createTextNode(g.seg)); return p; }},
+    {k: 'sum', t: 'Объём', r: 1, sort: (g) => g[key], w: (g) => money(g[key])},
+    {k: 'sup', t: 'Поставщиков', r: 1, sort: (g) => g.n_sup, w: (g) => f0(g.n_sup)},
+    {k: 'v', t: 'Экономия', r: 1, sort: (g) => g[skv] || 0, w: (g) => (g[skv] > 0 ? el('span', 'save-t num', money(g[skv])) : '—')}
+  ];
+  if (G) { const tot = rows.reduce((a, g) => a + g[key], 0) || 1; cols[0].w = (g) => { const d = el('div'); d.append(el('div', 'cm clip', g.name), el('div', 'cs', g.code + ' · ' + (g.un || '—'))); return d; }; cols.splice(1, 1);
+    cols.splice(2, 0, {k: 'sh', t: 'Доля группы', r: 1, sort: (g) => g[key], w: (g) => pct(g[key] / tot * 100)}); cols.splice(4, 0, {k: 'po', t: 'Заказов', r: 1, sort: (g) => g.n_po, w: (g) => f0(g.n_po)}); }
+  if (SV) { const i = cols.findIndex((c) => c.k === 'v'); cols[i] = {k: 'v', t: 'Можно сэкономить', r: 1, sort: (g) => g[skv] || 0, w: (g) => { const d = el('div'); d.append(el('div', 'save-t num', money(g[skv])), el('div', 'cs num', g[key] ? pct(g[skv] / g[key] * 100) + ' объёма' : '')); return d; }}; }
+  rows = sortRows(rows, cols, SV ? 'v' : 'sum');
+  const [c, b] = card(f0(rows.length) + ' ' + plural(rows.length, 'позиция', 'позиции', 'позиций'), SV ? 'Товары, где у других поставщиков в том же году было дешевле. Откройте товар — там видно, у кого и почём.' : G ? 'Все товары группы за период. Нажмите на товар, чтобы открыть его страницу (серые — мелкие позиции без отдельной страницы).' : 'Нажмите на товар, чтобы открыть его страницу. В списке 2 000 крупнейших позиций — это 95% объёма — и все, где есть заметная экономия.'); b.style.padding = '0';
+  if (!rows.length) b.append(el('div', 'empty', 'Ничего не нашлось. Попробуйте другой запрос или период.'));
+  else b.append(sortTable(cols, rows.slice(0, state.shown), {onRow: (g) => openGood(g.code), canRow: G ? (g) => g.page : null}));
+  c.append(moreFoot(rows.length)); v.append(c);
+}
+
+// ================= SUPPLIER PAGE
+function viewSup([sups, d]) {
+  const v = $('#view'); v.replaceChildren(); const yr = state.yr; const key = yk(yr), skv = vk(yr);
+  const s = sups.find((x) => x.code === route.code);
+  if (!s || !d) { v.append(el('div', 'empty', 'Страницы этого поставщика нет: в приложении есть 1 000 крупнейших поставщиков и те, у кого есть переплата.')); return; }
+  setTop(s.name, periodText(), ['Поставщики', 'suppliers']);
+  const h = el('section', 'hero');
+  const tags = el('div', 'hero-tags'); [s.bin ? 'БИН ' + s.bin : 'Без БИН', s.res === 'РК' ? 'Резидент РК' : 'Нерезидент', 'Код SAP ' + s.code, s.seg, 'Работает с ' + s.first.slice(-4)].forEach((t) => tags.append(el('span', '', t)));
+  const facts = el('div', 'hero-facts');
+  const fact = (b, t, cls) => { const x = el('div', cls || ''); x.append(el('b', 'num', b), el('span', '', t)); facts.append(x); };
+  fact(money(s[key]), 'объём за период'); fact(f0(s.n_po), 'заказов за всё время'); fact(f0(s.n_mat), 'позиций'); fact(f0(s.n_pl), plural(s.n_pl, 'площадка', 'площадки', 'площадок')); fact(f0(s.n_dog), 'договоров');
+  if (s[skv] > 0) fact(money(s[skv]), 'переплата к лучшей цене', 'sv');
+  supFlags(s).forEach((f) => tags.append(el('span', 'hflag ' + f[0], f[1]))); h.append(tags, el('h2', '', s.name), facts); v.append(h);
+  affBlock(s, v, yr, d);
+  const g = el('div', 'g2');
+  const [c1, b1] = card('Закупки по годам', 'Нажмите на год, чтобы показать только его. * 2026 — январь–октябрь');
+  b1.append(yearBars(YEARS.map((y) => [y, s['s' + y.slice(2)] || 0]), yr, setYear)); g.append(c1);
+  const [c2, b2] = card('Закупки по месяцам', yr === 'all' ? 'Поставки за 2023–2026' : 'Поставки за ' + yr + ' год' + (yr === '2026' ? ' (январь–октябрь)' : ''));
+  const mons = d.month.filter((m) => yr === 'all' || m[0].startsWith(yr));
+  b2.append(mons.length ? monthChart(mons.map((m) => ({mon: m[0], seg: s.seg, sum_mln: m[1]})), [s.seg], {label: 'Поставки по месяцам', w: 560, h: 250}) : el('div', 'empty', 'За этот год поставок нет.')); g.append(c2);
+  v.append(g);
+  const g2 = el('div', 'g2'); const yrKey = yr === 'all' ? 'all' : yr;
+  const [c3, b3] = card('Основные товары и услуги', 'Крупнейшие позиции за период');
+  const gl = d.good.filter((x) => x[0] === yrKey && x[5] > 0); const tot = gl.reduce((a, x) => a + x[5], 0) || 1; const gmx = gl[0] ? gl[0][5] : 1;
+  const l3 = el('div', 'lst'); gl.slice(0, 12).forEach((x) => l3.append(listRow(x[2], x[1] + ' · ' + nf2.format(x[6]) + ' ' + unL(x[4]), money(x[5]), x[7] + ' ' + plural(x[7], 'поставка', 'поставки', 'поставок'), x[5] / gmx * 100, () => openGood(x[1]))));
+  if (!gl.length) l3.append(el('div', 'empty', 'За этот период поставок нет.'));
+  b3.append(l3); g2.append(c3);
+  const [c4, b4] = card('Площадки-получатели', 'Куда поступали поставки за период');
+  const pl = d.plant.filter((x) => x[0] === yrKey); const pmx = pl[0] ? pl[0][4] : 1; const ptot = pl.reduce((a, x) => a + x[4], 0) || 1;
+  const l4 = el('div', 'lst'); pl.slice(0, 12).forEach((x) => l4.append(listRow(x[2], beName(x[3]), money(x[4]), pct(x[4] / ptot * 100), x[4] / pmx * 100)));
+  if (!pl.length) l4.append(el('div', 'empty', 'За этот период поставок нет.'));
+  b4.append(l4); g2.append(c4); v.append(g2);
+  const sv = d.save.filter((x) => yr === 'all' || x[0] === yr);
+  if (sv.length) {
+    const [c5, b5] = card('Товары с переплатой', 'Товары, которые у этого поставщика стоили дороже, чем у других в том же году'); b5.style.padding = '0';
+    const cols = [
+      {t: 'Товар', w: (x) => { const dd = el('div'); dd.append(el('div', 'cm clip', x[2]), el('div', 'cs', x[1] + ' · ' + x[0])); return dd; }},
+      {t: 'Цена поставщика', r: 1, w: (x) => price(x[4]) + ' / ' + unL(x[3])},
+      {t: 'Лучшая цена', r: 1, w: (x) => el('span', 'save-t', priceU(x[5], x[3]))},
+      {t: 'Дороже на', r: 1, w: (x) => (x[5] ? '+' + nf0.format((x[4] / x[5] - 1) * 100) + '%' : '—')},
+      {t: 'Переплата', r: 1, w: (x) => el('span', 'save-t num', money(x[6]))}
+    ];
+    b5.append(sortTableSimple(cols, sv.sort((a, b) => b[6] - a[6]).slice(0, 15), (x) => openGood(x[1])));
+    v.append(c5);
+  }
+  const [c6, b6] = card('Выявленные риски', 'Сработавшие риск-индикаторы по этому поставщику, за весь период');
+  b6.append(el('div', 'li-s', 'Загружаю…')); v.append(c6);
+  csv('cases').then((cs) => {
+    const mine = cs.filter((c) => c.sup === s.code); b6.replaceChildren();
+    if (!mine.length) { b6.append(el('div', 'li-s', 'Ни один индикатор не сработал.')); return; }
+    const l = el('div', 'lst');
+    ORDER.forEach((id) => { const m = mine.filter((c) => c.ind === id); if (!m.length) return; const hi = m.filter((c) => levelOf(c) === 'hi').length; l.append(listRow(IND[id].t, IND[id].s, f0(m.length) + ' ' + plural(m.length, 'случай', 'случая', 'случаев'), hi ? 'высокий уровень: ' + hi : '', null, () => { state.rSup = s.code; state.rInd = id; go('risks'); })); });
+    b6.append(l);
+  }).catch(() => { b6.replaceChildren(el('div', 'li-s', 'Не удалось загрузить риски.')); });
+}
+
+
+// ================= AFFILIATION (как в «Закупках Астаны»)
+const CHK_REL = [['Налоговая задолженность', 'КГД МФ РК'], ['Реестр недобросовестных участников госзакупок', 'goszakup.gov.kz'], ['Судебные дела', 'Судебный кабинет'], ['Банкротство, ликвидация', 'КГД МФ РК'], ['Бездействующий налогоплательщик', 'КГД МФ РК']];
+function supFlags(s) {
+  const f = []; const bin = s.bin || ''; const isBin = /^\d{12}$/.test(bin);
+  if (/КАЗЦИНК|KAZZINC|GLENCORE|ГЛЕНКОР/i.test(s.name)) f.push(['r', 'Компания группы']);
+  else if (s.code.startsWith('I')) f.push(['w', 'Особый код SAP']);
+  if (isBin && bin[4] >= '0' && bin[4] <= '3') f.push(['w', 'ИП / физлицо']);
+  if (isBin && bin[4] >= '4') { const yy = +bin.slice(0, 2), mm = +bin.slice(2, 4), ry = yy > 30 ? 1900 + yy : 2000 + yy; const fp = (s.first || '').split('.'); const gap = fp[2] ? (+fp[2] - ry) * 12 + (+fp[1] - mm) : null; if (mm >= 1 && mm <= 12 && gap != null && gap >= 0 && gap <= 12) f.push(['w', 'Молодая компания']); }
+  if (s.n_codes > 1) f.push(['w', s.n_codes + ' ' + plural(s.n_codes, 'код', 'кода', 'кодов') + ' на один БИН']);
+  return f;
+}
+function chkRow(t, src, badge) { const r = el('div'); const a = el('span'); a.append(document.createTextNode(t), el('small', '', src)); r.append(a, badge || el('span', 'bdg', 'Нет данных')); return r; }
+function affBlock(s, v, yr, d) {
+  const g = el('div', 'g2');
+  const [c1, b1] = card('Надёжность поставщика'); const l1 = el('div', 'uchk'); CHK_REL.forEach((c) => l1.append(chkRow(c[0], c[1]))); b1.append(l1); g.append(c1);
+  const [c2, b2] = card('Связанные лица'); const l2 = el('div', 'uchk');
+  const grp = /КАЗЦИНК|KAZZINC|GLENCORE|ГЛЕНКОР/i.test(s.name) ? el('span', 'bdg r', 'Компания группы') : s.code.startsWith('I') ? el('span', 'bdg w', 'Особый код ' + s.code) : el('span', 'bdg g', 'Не выявлено');
+  l2.append(chkRow('Учредители и руководители', 'stat.gov.kz'), chkRow('Общие учредители или руководители с сотрудниками Казцинка', 'stat.gov.kz · кадровые данные Казцинка'),
+    chkRow('Связь с группой Казцинк и Glencore', 'SAP: код и наименование поставщика', grp), chkRow('Аффилированность с другими поставщиками', 'stat.gov.kz · общие учредители, адреса, телефоны'));
+  b2.append(l2);
+  const h3 = el('h3', 'uh3', 'Зависимость от площадок'); h3.style.marginTop = '18px'; b2.append(h3);
+  const box = el('div', 'ucq'); box.append(el('p', 'note', 'Загружаю…')); b2.append(box); g.append(c2); v.append(g);
+  csv('plant_tot').then((pt) => {
+    const yk2 = yr === 'all' ? 'all' : yr; const tot = new Map(pt.filter((x) => x.yr === yk2).map((x) => [x.pl, +x.s]));
+    const pl = d.plant.filter((x) => x[0] === yk2).map((x) => ({name: x[2], be: x[3], s: x[4], sh: tot.get(x[1]) ? Math.min(100, x[4] / tot.get(x[1]) * 100) : 0})).sort((a, b) => b.s - a.s).slice(0, 8);
+    box.replaceChildren();
+    if (!pl.length) { box.append(el('p', 'note', 'За этот период поставок нет.')); return; }
+    pl.forEach((x) => { const r = el('div'); r.append(el('span', '', x.name), el('b', '', money(x.s) + ' · ' + pct(x.sh) + ' закупок площадки')); const bar = el('div', 'ukb'); const i = el('i'); i.style.width = Math.max(1.5, Math.min(100, x.sh)) + '%'; i.style.background = x.sh >= 50 ? 'var(--hi)' : x.sh >= 20 ? 'var(--mid)' : 'var(--accent)'; bar.append(i); r.append(bar); box.append(r); });
+  }).catch(() => box.replaceChildren(el('p', 'note', 'Не удалось загрузить данные площадок.')));
+}
+
+// ================= PRODUCT PAGE
+function viewGood([goods, d]) {
+  const v = $('#view'); v.replaceChildren(); const yr = state.yr; const key = yk(yr), skv = vk(yr);
+  const g = goods.find((x) => x.code === route.code);
+  if (!g || !d) { v.append(el('div', 'empty', 'Страницы этого товара нет: в приложении есть 2 000 крупнейших позиций и те, где есть экономия.')); return; }
+  setTop(g.name, periodText(), ['Товары', 'goods']);
+  const h = el('section', 'hero');
+  const tags = el('div', 'hero-tags'); [g.code.startsWith('RAW') ? 'Сводная позиция из ' + ((d.orig || []).length) + ' кодов SAP' : 'Код ' + g.code, 'Единица: ' + unF(g.un), g.seg, trimGrp(g.grp)].forEach((t) => tags.append(el('span', '', t)));
+  const facts = el('div', 'hero-facts');
+  const fact = (b, t, cls) => { const x = el('div', cls || ''); x.append(el('b', 'num', b), el('span', '', t)); facts.append(x); };
+  const ys = d.sup.filter((x) => yr === 'all' || x[0] === yr);
+  const nSup = new Set(ys.map((x) => x[1])).size, nPl = new Set(d.plant.filter((x) => yr === 'all' || x[0] === yr).map((x) => x[1])).size;
+  const q = ys.reduce((a, x) => a + (x[7] > 0 ? x[4] || 0 : 0), 0), ssum = ys.reduce((a, x) => a + (x[7] > 0 ? x[7] * (x[4] || 0) : 0), 0) / 1e6;
+  fact(money(g[key]), 'объём за период');
+  if (q > 0) { fact(nf2.format(q) + ' ' + unL(g.un), 'куплено'); fact(priceU(ssum * 1e6 / q, g.un), 'средняя цена'); }
+  else { const nd = ys.reduce((a, x) => a + (x[6] || 0), 0); fact(f0(nd), plural(nd, 'поставка', 'поставки', 'поставок')); if (nd) fact(money(g[key] / nd), 'в среднем за поставку'); }
+  fact(f0(nSup), plural(nSup, 'поставщик', 'поставщика', 'поставщиков')); fact(f0(nPl), plural(nPl, 'площадка', 'площадки', 'площадок'));
+  if (g[skv] > 0) fact(money(g[skv]), 'можно было сэкономить', 'sv');
+  h.append(tags, el('h2', '', g.name), facts); v.append(h);
+  // price ladder by year
+  const yearsWith = YEARS.filter((y) => d.sup.some((x) => x[0] === y));
+  const nPriced = (y) => d.sup.filter((x) => x[0] === y && x[7] > 0).length;
+  let ly = yr !== 'all' && yearsWith.includes(yr) ? yr : (yearsWith.slice().reverse().find((y) => nPriced(y) > 1) || yearsWith[yearsWith.length - 1]);
+  const yrsBox = el('div', 'yrs');
+  const [c1, b1] = card('Сравнение цен поставщиков', 'Почём каждый поставщик продавал 1 ' + unL(g.un) + ' в выбранном году. Длина полосы — цена: чем длиннее, тем дороже. Красная часть — сколько поставщик взял сверх самой низкой цены.', yrsBox);
+  const drawLadder = () => {
+    yrsBox.replaceChildren(); YEARS.forEach((y) => { const b = el('button', '', y); b.type = 'button'; b.disabled = !yearsWith.includes(y); b.setAttribute('aria-pressed', String(y === ly)); b.addEventListener('click', () => { ly = y; drawLadder(); }); yrsBox.append(b); });
+    b1.replaceChildren();
+    const rows = d.sup.filter((x) => x[0] === ly && x[7] > 0).sort((a, b) => a[7] - b[7]);
+    if (!rows.length) { b1.append(el('div', 'empty', 'За этот год поставок нет.')); return; }
+    const rr = rows;
+    const pmax = rr[rr.length - 1][7]; const tq = rr.reduce((a, x) => a + (x[4] || 0), 0) || 1; const bx = rr.find((x) => x[8] != null); const wmed = (() => { const s = rr.slice().sort((a, b) => a[7] - b[7]); let acc = 0; for (const x of s) { acc += x[4] || 0; if (acc >= tq / 2) return x[7]; } return s[s.length - 1][7]; })();
+    const big = rr.filter((x) => (x[4] || 0) / tq >= 0.05 && x[7] >= wmed / 3); const best = bx ? bx[8] : (big.length ? big[0][7] : rr[0][7]);
+    const U = g.un || 'ед.'; const W = (p) => Math.max(0.6, p / pmax * 100);
+    const lg = el('div', 'lad-lg'); const li = (cls, t, st) => { const s = el('span'); const i = el('i', cls); if (st) i.style.background = st; s.append(i, document.createTextNode(t)); lg.append(s); };
+    li('', 'лучшая цена — ' + priceU(best, U), 'var(--good)'); li('', 'цена до уровня лучшей', 'var(--accent)'); li('', g.seg === 'Сырьё' ? 'дороже лучшей цены' : 'переплата сверх лучшей цены', 'var(--hi)'); li('dash', 'граница лучшей цены');
+    b1.append(lg);
+    const lad = el('div', 'ladder');
+    rr.forEach((x) => {
+      const r = el('div', 'lad'); const n = el('div', 'lad-n');
+      const nb = el('button', 'li'); nb.type = 'button'; nb.style.padding = '0'; nb.style.border = '0'; nb.style.display = 'block';
+      nb.append(el('div', 'li-t', x[2]), el('div', 'li-s', 'куплено ' + (x[4] >= 100 ? nf0 : nf2).format(x[4]) + ' ' + unL(x[3]) + ' · ' + x[6] + ' ' + plural(x[6], 'поставка', 'поставки', 'поставок')));
+      nb.addEventListener('click', () => openSup(x[1])); n.append(nb);
+      const isBest = Math.abs(x[7] - best) <= best * 0.005, small = x[7] < best * 0.995;
+      const tr = el('div', 'lad-track');
+      if (isBest || small) { const f = el('i', 'lad-bar ' + (isBest ? 'best' : 'sm')); f.style.width = W(x[7]) + '%'; tr.append(f); }
+      else { const f = el('i', 'lad-bar'); f.style.width = W(best) + '%'; const ex = el('i', 'lad-bar ex'); ex.style.left = W(best) + '%'; ex.style.width = (W(x[7]) - W(best)) + '%'; tr.append(f, ex); }
+      const bl = el('i', 'lad-best'); bl.style.left = W(best) + '%'; tr.append(bl);
+      tip(tr, () => tl(x[2], 'Средняя цена: ' + priceU(x[7], x[3]), 'Лучшая цена: ' + priceU(best, x[3]), 'Куплено: ' + nf2.format(x[4]) + ' ' + unL(x[3]) + ' на ' + money(x[5])));
+      const rgt = el('div', 'lad-r num'); rgt.append(el('b', isBest ? 'save-t' : '', priceU(x[7], x[3])), el('small', '', isBest ? 'лучшая цена' : small ? ((x[4] || 0) / tq >= 0.05 || x[7] < best / 3 ? 'цена в разы ниже обычной — проверить' : 'разовая мелкая поставка') : '+' + nf0.format((x[7] / best - 1) * 100) + '% к лучшей' + (x[9] > 0 ? ' · переплата ' + money(x[9]) : '')));
+      r.append(n, tr, rgt); lad.append(r);
+    });
+    b1.append(lad);
+    b1.append(el('p', 'hint', 'Как считается: из Excel берём «Сумма в ВВ» (тенге без НДС) и «Количество» в единице «ЕИ ввода» по всем поставкам поставщика за год, цена = сумма ÷ количество. Единица ' + (g.un || '') + ' — как она записана в SAP; сравниваем только поставки в этой единице.'));
+    if (g.seg === 'Сырьё') b1.append(el('p', 'hint', 'Важно для сырья: цена — за единицу металла в сырье (' + unL(g.un) + '). Она считается по формуле от биржевой цены металла на дату фиксации, доли оплачиваемого металла, платы за переработку и штрафов за примеси. Поэтому разница между поставщиками — не обязательно переплата: она может объясняться месяцем поставки и качеством сырья. Для вывода о переплате нужны условия контрактов.'));
+    const other = d.sup.filter((x) => x[0] === ly && !(x[7] > 0)).length;
+    if (other) b1.append(el('p', 'hint', 'Ещё ' + other + ' ' + plural(other, 'поставщик', 'поставщика', 'поставщиков') + ' в другой единице измерения — их цены не сравниваем.'));
+    if (rr.length < 2) b1.append(el('p', 'hint', 'В этом году товар покупали только у одного поставщика — сравнить не с кем.'));
+    if (rr.some((x) => x[7] < best * 0.995)) b1.append(el('p', 'hint', 'Серые полосы — поставки дешевле лучшей цены, которые в расчёт лучшей цены не входят: разовые мелкие партии или цена в разы ниже обычной. Такие цены часто означают ошибку в единице измерения, предварительный счёт или пробную партию — их стоит проверить.'));
+  };
+  const priced = d.sup.some((x) => x[7] > 0);
+  { const yl = yr === 'all' ? YEARS : [yr]; const srows = [];
+    yl.forEach((y) => { const pr = d.sup.filter((x) => x[0] === y && x[7] > 0); const bx = pr.find((x) => x[8] != null); if (!bx) return; const best = bx[8];
+      const bs = pr.filter((x) => Math.abs(x[7] - best) <= best * 0.005).sort((a, b) => (b[4] || 0) - (a[4] || 0))[0] || bx;
+      const paid = pr.reduce((a, x) => a + x[5], 0), sv = pr.reduce((a, x) => a + (x[9] || 0), 0); if (sv > 0) srows.push({y, best, un: bs[3], bsn: bs[2], bsc: bs[1], paid, sv}); });
+    if (srows.length) {
+      const tv = srows.reduce((a, x) => a + x.sv, 0), tp = srows.reduce((a, x) => a + x.paid, 0);
+      const [cs, bs] = card('Возможная экономия', 'Сколько можно было сэкономить, если бы весь объём покупали по самой низкой цене, которую Казцинк платил другому поставщику в том же году');
+      const top = el('div', 'save-top'); top.append(el('b', 'save-t num', money(tv)), el('span', '', 'можно было сэкономить · ' + pct(tp ? tv / tp * 100 : 0) + ' от суммы этих закупок')); bs.append(top);
+      bs.append(sortTableSimple([
+        {t: 'Год', w: (x) => x.y},
+        {t: 'Лучшая цена', r: 1, w: (x) => priceU(x.best, x.un)},
+        {t: 'Кто продавал дешевле всех', w: (x) => el('div', 'cm clip', x.bsn)},
+        {t: 'Заплатили', r: 1, w: (x) => money(x.paid)},
+        {t: 'По лучшей цене', r: 1, w: (x) => money(x.paid - x.sv)},
+        {t: 'Можно сэкономить', r: 1, w: (x) => el('span', 'save-t num', money(x.sv))}
+      ], srows, (x) => openSup(x.bsc)));
+      v.append(cs);
+    } }
+  if (priced) { drawLadder(); v.append(c1); }
+  else { const [cn, bn] = card('Сравнение цен поставщиков', ''); bn.append(el('p', 'hint', g.seg === 'Услуги' ? 'Для услуг цену за единицу не сравниваем: в выгрузке у услуг нет единицы измерения, а под одним кодом SAP собраны разные работы по разным объектам. Ниже — кому и сколько заплатили и какие площадки заказывали.' : 'У этой позиции в выгрузке нет количества в основной единице, поэтому цену за единицу посчитать нельзя. Ниже — кому и сколько заплатили.')); v.append(cn); }
+  const g2 = el('div', 'g2');
+  const [c3, b3] = card('Поставщики товара', 'Объём за период');
+  const sm = new Map(); ys.forEach((x) => { const o = sm.get(x[1]) || {code: x[1], name: x[2], s: 0, q: 0, n: 0}; o.s += x[5]; o.q += x[4] || 0; o.n += x[6]; sm.set(x[1], o); });
+  const sl = Array.from(sm.values()).sort((a, b) => b.s - a.s); const smx = sl[0] ? sl[0].s : 1; const stot = sl.reduce((a, x) => a + x.s, 0) || 1;
+  const l3 = el('div', 'lst'); sl.slice(0, 12).forEach((x) => l3.append(listRow(x.name, x.n + ' ' + plural(x.n, 'поставка', 'поставки', 'поставок'), money(x.s), pct(x.s / stot * 100), x.s / smx * 100, () => openSup(x.code))));
+  if (!sl.length) l3.append(el('div', 'empty', 'За этот период поставок нет.'));
+  b3.append(l3); g2.append(c3);
+  const [c4, b4] = card('Площадки-получатели', 'Куда поступал товар');
+  const pm = new Map(); d.plant.filter((x) => yr === 'all' || x[0] === yr).forEach((x) => { const o = pm.get(x[1]) || {name: x[2], be: x[3], s: 0, q: 0}; o.s += x[4]; o.q += x[5] || 0; pm.set(x[1], o); });
+  const pl = Array.from(pm.values()).sort((a, b) => b.s - a.s); const pmx = pl[0] ? pl[0].s : 1; const ptot = pl.reduce((a, x) => a + x.s, 0) || 1;
+  const l4 = el('div', 'lst'); pl.slice(0, 12).forEach((x) => l4.append(listRow(x.name, beName(x.be) + (x.q > 0 && g.un ? ' · ' + nf2.format(x.q) + ' ' + unL(g.un) : ''), money(x.s), pct(x.s / ptot * 100), x.s / pmx * 100)));
+  if (!pl.length) l4.append(el('div', 'empty', 'За этот период поставок нет.'));
+  b4.append(l4); g2.append(c4); v.append(g2);
+  if (d.orig && d.orig.length) {
+    const [c5, b5] = card('Коды в SAP', 'Из каких кодов SAP собрана эта позиция: в SAP сырьё заводится отдельно под каждого поставщика или месторождение');
+    const l5 = el('div', 'lst'); const omx = Math.max(...d.orig.map((x) => x[3])) || 1;
+    d.orig.forEach((x) => l5.append(listRow(x[1], x[0] + ' · ' + x[2], money(x[3]), x[4] + ' ' + plural(x[4], 'приёмка', 'приёмки', 'приёмок'), x[3] / omx * 100)));
+    b5.append(l5); v.append(c5);
+  }
+}
+
+// ================= RISKS
+function levelOf(c) {
+  if (c.lvl) return c.lvl;
+  if (c.ind === 'price') c.lvl = c.ratio >= 5 || c.amt >= 100 ? 'hi' : c.ratio >= 3 || c.amt >= 10 ? 'mid' : 'lo';
+  else c.lvl = c.amt >= 100 ? 'hi' : c.amt >= 10 ? 'mid' : 'lo';
+  return c.lvl;
+}
+const yrs = (c) => (c._y || (c._y = c.yr.split(';')));
+const yrLabel = (c) => { const y = yrs(c); return c.ind === 'single' && y.length > 1 ? y[0] + '–' + y[y.length - 1] : c.yr; };
+function badge(l) { return el('span', 'badge b-' + l, LV[l]); }
+function objMain(c) {
+  if (IND[c.ind].obj === 'Материал') return c.objn || c.obj;
+  if (!c.what) return IND[c.ind].obj + ' ' + c.obj;
+  const n = +c.what_n || 1; return c.what.split(' | ')[0] + (n > 1 ? ' и ещё ' + (n - 1) : '');
+}
+function objSub(c) {
+  const o = IND[c.ind].obj;
+  if (o === 'Материал') return 'Материал ' + c.obj;
+  return o + ' ' + c.obj + (o === 'Договор' && c.objn ? ' · юр. № ' + c.objn : '');
+}
+function viewRisks(cs) {
+  const v = $('#view'); v.replaceChildren(); const yr = state.yr;
+  const inYr = cs.filter((c) => yr === 'all' || yrs(c).includes(yr));
+  const grid = el('div', 'inds');
+  ORDER.forEach((id) => {
+    const m = inYr.filter((c) => c.ind === id && (!state.rSup || c.sup === state.rSup));
+    const b = el('button', 'card ind'); b.type = 'button'; b.setAttribute('aria-pressed', String(state.rInd === id));
+    const lv = {hi: 0, mid: 0, lo: 0}; m.forEach((c) => lv[levelOf(c)]++);
+    const n = el('div', 'ind-n'); n.append(el('b', 'num', f0(m.length)), el('span', '', plural(m.length, 'случай', 'случая', 'случаев') + ', из них ' + f0(lv.hi) + ' высокого уровня'));
+    const bar = el('div', 'lvl-bar'); [['hi', 'var(--hi)'], ['mid', 'var(--mid)'], ['lo', 'var(--fg-4)']].forEach(([k, c]) => { if (!lv[k]) return; const i = el('i'); i.style.width = lv[k] / m.length * 100 + '%'; i.style.background = c; bar.append(i); });
+    b.append(el('h3', '', IND[id].t), n, bar);
+    tip(b, () => tl(IND[id].t, IND[id].s, 'Высокий: ' + f0(lv.hi) + ' · средний: ' + f0(lv.mid) + ' · низкий: ' + f0(lv.lo)));
+    b.addEventListener('click', () => { state.rInd = state.rInd === id ? '' : id; state.shown = 50; render(); });
+    grid.append(b);
+  });
+  v.append(grid);
+  const lg = el('div', 'lvl-lg'); const li = (c, t) => { const s = el('span'); const i = el('i'); i.style.background = c; s.append(i, document.createTextNode(t)); lg.append(s); };
+  lg.append(el('b', '', 'Уровень риска — по сумме случая:')); li('var(--hi)', 'высокий — от 100 млн ₸'); li('var(--mid)', 'средний — 10–100 млн ₸'); li('var(--fg-4)', 'низкий — до 10 млн ₸');
+  lg.append(el('span', 'lvl-n', 'Для «Цена выше медианы» высокий также при цене в 5+ раз выше медианы, средний — в 3+ раза.')); v.append(lg);
+  const ctrl = el('div', 'ctrl');
+  const fl = el('div', 'f'); const ll = el('label', '', 'Уровень'); ll.htmlFor = 'r-lvl'; const sl = el('select'); sl.id = 'r-lvl';
+  [['', 'Любой'], ['hi', 'Высокий'], ['mid', 'Средний'], ['lo', 'Низкий']].forEach(([k, t]) => sl.append(new Option(t, k))); sl.value = state.rLvl;
+  sl.addEventListener('change', () => { state.rLvl = sl.value; state.shown = 50; render(); }); fl.append(ll, sl);
+  const fb = el('div', 'f'); const lb = el('label', '', 'Предприятие'); lb.htmlFor = 'r-be'; const sb = el('select'); sb.id = 'r-be'; sb.append(new Option('Все', ''));
+  Array.from(new Set(cs.map((c) => c.be))).sort((a, b) => (BE[a] ? 0 : 1) - (BE[b] ? 0 : 1) || a.localeCompare(b)).forEach((b) => sb.append(new Option(beName(b), b))); sb.value = state.rBe;
+  sb.addEventListener('change', () => { state.rBe = sb.value; state.shown = 50; render(); }); fb.append(lb, sb);
+  ctrl.append(search('Поставщик, договор, материал'), fl, fb);
+  if (state.rSup || state.rInd || state.rLvl || state.rBe || state.q) { const r = linkBtn('Сбросить', () => { Object.assign(state, {rSup: '', rInd: '', rLvl: '', rBe: '', q: '', shown: 50}); render(); }); ctrl.append(r); }
+  v.append(ctrl);
+  const q = state.q.trim().toLowerCase();
+  let rows = inYr.filter((c) => (!state.rInd || c.ind === state.rInd) && (!state.rLvl || levelOf(c) === state.rLvl) && (!state.rBe || c.be === state.rBe) && (!state.rSup || c.sup === state.rSup) &&
+    (!q || (c.supn + ' ' + c.sup + ' ' + c.obj + ' ' + c.objn + ' ' + c.plant + ' ' + (c.what || '')).toLowerCase().includes(q)));
+  const cols = [
+    {k: 'lvl', t: 'Уровень', nw: 1, sort: (c) => ({hi: 3, mid: 2, lo: 1})[levelOf(c)], w: (c) => badge(levelOf(c))},
+    {k: 'ind', t: 'Индикатор', nw: 1, asc: 1, sort: (c) => ORDER.indexOf(c.ind), w: (c) => el('span', 'cm', IND[c.ind].t)},
+    {k: 'obj', t: 'Что закупали', asc: 1, sort: (c) => objMain(c), w: (c) => { const d = el('div'); const m = el('div', 'cm clip', objMain(c)); m.style.maxWidth = '250px'; if (c.what) m.title = c.what.split(' | ').join('; '); const s = el('div', 'cs clip', objSub(c)); s.style.maxWidth = '250px'; d.append(m, s); return d; }},
+    {k: 'sup', t: 'Поставщик и площадка', asc: 1, sort: (c) => c.supn, w: (c) => { const d = el('div'); d.style.maxWidth = '230px'; d.append(el('div', 'cm clip', c.supn), el('div', 'cs clip', (c.plant || '—') + ' · ' + beName(c.be))); d.title = c.supn; return d; }},
+    {k: 'yr', t: 'Год', nw: 1, sort: (c) => yrs(c)[yrs(c).length - 1], w: (c) => yrLabel(c)},
+    {k: 'amt', t: 'Сумма', r: 1, sort: (c) => c.amt, w: (c) => money(c.amt)}
+  ];
+  if (state.sort && !cols.find((c) => c.k === state.sort)) state.sort = '';
+  rows = sortRows(rows, cols, 'amt');
+  const title = f0(rows.length) + ' ' + plural(rows.length, 'случай', 'случая', 'случаев') + (state.rSup ? ' · ' + ((cs.find((c) => c.sup === state.rSup) || {}).supn || '') : '');
+  const [c, b] = card(title, state.rInd ? IND[state.rInd].s + ' Сумма — ' + IND[state.rInd].amt.toLowerCase() + '.' : 'Нажмите на индикатор выше, чтобы оставить только его. Нажмите на случай — откроются подробности.'); b.style.padding = '0';
+  if (!rows.length) b.append(el('div', 'empty', 'Случаев нет. Попробуйте сбросить фильтры.'));
+  else b.append(sortTable(cols, rows.slice(0, state.shown), {onRow: openCase}));
+  const ft = moreFoot(rows.length);
+  const ex = linkBtn(saver ? 'Скачать CSV' : 'Скопировать для Excel', () => exportCases(rows)); ex.id = 'export'; ft.prepend(ex);
+  c.append(ft); v.append(c);
+}
+function why(c) {
+  const B = (t) => el('b', '', t), T = (t) => document.createTextNode(t); const p = el('div', 'why');
+  const rows = (n) => f0(n) + ' ' + plural(n, 'поставка', 'поставки', 'поставок');
+  if (c.ind === 'late') p.append(T('Договор действовал до '), B(c.d1), T('. В '), B(c.yr), T(' году по нему пришло '), B(rows(c.n)), T(' на '), B(money(c.amt)), T('. Последнее поступление — '), B(c.d2), T(c.ndays ? ', через ' + f0(c.ndays) + ' ' + plural(c.ndays, 'день', 'дня', 'дней') + ' после окончания.' : '.'));
+  else if (c.ind === 'early') p.append(T('Договор начал действовать '), B(c.d1), T(', а первое поступление пришло раньше — '), B(c.d2), T('. До начала договора пришло '), B(rows(c.n)), T(' на '), B(money(c.amt)), T('.'));
+  else if (c.ind === 'ds') p.append(T('Первоначальная сумма договора — '), B(money(c.base)), T('. С допсоглашениями она выросла до '), B(money(c.base + c.amt)), T(', в '), B(nf1.format(c.ratio) + ' раза'), T('. Договор действует с '), B(c.d1), T(' по '), B(c.d2), T('.'));
+  else if (c.ind === 'over') p.append(T('Сумма договора с допсоглашениями — '), B(money(c.base)), T('. Фактически поступило '), B(money(c.base + c.amt)), T(', на '), B(money(c.amt)), T(' больше.'));
+  else if (c.ind === 'single') p.append(T('Материал закупали '), B(f0(c.n) + ' ' + plural(c.n, 'раз', 'раза', 'раз')), T(' за '), B(yrLabel(c)), T(', всё время у одного поставщика. Общий объём — '), B(money(c.amt)), T('.'));
+  else if (c.ind === 'price') p.append(T('В '), B(c.yr), T(' году поставщик продал этот материал '), B(f0(c.n) + ' ' + plural(c.n, 'раз', 'раза', 'раз')), T(' по цене минимум вдвое выше медианы. Максимум — '), B('в ' + nf1.format(c.ratio) + ' раза'), T(', медиана года — '), B(price(+c.d2)), T(' за единицу. Переплата — '), B(money(c.amt)), T('.'));
+  else p.append(T('Заказ по аварийной заявке: '), B(rows(c.n)), T(' на '), B(money(c.amt)), T(', поступления с '), B(c.d1), T(' по '), B(c.d2), T('.'));
+  return p;
+}
+let lastFocus = null;
+function openCase(c) {
+  lastFocus = document.activeElement; const p = $('#panel'); p.replaceChildren();
+  const h = el('div', 'p-h'); const t = el('div'); const tags = el('div'); tags.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap';
+  tags.append(badge(levelOf(c)), el('span', 'pill', IND[c.ind].t));
+  const h2 = el('h2', '', IND[c.ind].obj + ' ' + c.obj); h2.id = 'p-title'; t.append(tags, h2); if (c.objn) t.append(el('div', 'cs', (IND[c.ind].obj === 'Договор' ? 'Юридический номер договора: ' : '') + c.objn));
+  const x = el('button', 'p-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Закрыть'); x.addEventListener('click', closeCase); h.append(t, x); p.append(h);
+  const b = el('div', 'p-b'); b.append(why(c));
+  const dl = el('dl', 'kv'); const kv = (k, val) => { dl.append(el('dt', '', k), el('dd', '', val)); };
+  kv('Поставщик', c.supn); kv('Код поставщика', c.sup); kv('Предприятие', beName(c.be) + ' (БЕ ' + c.be + ')'); if (c.what) { const n = +c.what_n || 1; kv('Что закупали', c.what.split(' | ').join('; ') + (n > 3 ? ' и ещё ' + (n - 3) + ' ' + plural(n - 3, 'позиция', 'позиции', 'позиций') : '')); } kv('Площадка', c.plant || '—'); kv('Сегмент', c.seg); kv('Год', yrLabel(c)); kv('Приёмок на склад', f0(c.n) + ' — сколько раз товар принимали по этому случаю'); kv(IND[c.ind].amt, money(c.amt));
+  b.append(dl); p.append(b);
+  const f = el('div', 'p-f');
+  const s1 = el('button', 'btn btn-p', 'Страница поставщика'); s1.type = 'button'; s1.addEventListener('click', () => { closeCase(); openSup(c.sup); });
+  f.append(s1);
+  if (c.ind === 'single' || c.ind === 'price') { const s2 = el('button', 'btn', 'Страница товара'); s2.type = 'button'; s2.addEventListener('click', () => { closeCase(); openGood(c.obj); }); f.append(s2); }
+  p.append(f); $('#scrim').hidden = false; p.hidden = false; x.focus();
+}
+function closeCase() { $('#panel').hidden = true; $('#scrim').hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+$('#scrim').addEventListener('click', closeCase);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#panel').hidden) closeCase(); });
+
+// export
+let toastT; function toast(t) { const n = $('#toast'); n.textContent = t; n.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { n.hidden = true; }, 2600); }
+let saver = null;
+function exportRows(filename, head, lines, noun) {
+  if (saver) {
+    const esc = (v) => { v = String(v ?? ''); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    saver.save({filename, data: '\ufeff' + [head, ...lines].map((r) => r.map(esc).join(';')).join('\r\n')}).then(() => toast('Файл сохранён'), (e) => toast(e && e.code === 'declined' ? 'Сохранение отменено' : 'Не удалось сохранить файл'));
+    return;
+  }
+  const text = [head, ...lines].map((r) => r.join('\t')).join('\n');
+  const fb = () => { const ta = el('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px'; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); toast(ok ? 'Скопировано — вставьте в Excel' : 'Не удалось скопировать'); };
+  try { navigator.clipboard.writeText(text).then(() => toast('Скопировано: ' + noun + ' — вставьте в Excel'), fb); } catch (e) { fb(); }
+}
+function exportCases(list) {
+  const head = ['Уровень', 'Индикатор', 'Объект', 'Описание', 'Что закупали', 'Поставщик', 'Код поставщика', 'Предприятие', 'Площадка', 'Год', 'Поставок', 'Сумма, млн ₸'];
+  const lines = list.map((c) => [LV[levelOf(c)], IND[c.ind].t, c.obj, c.objn, (c.what || '').split(' | ').join('; '), c.supn, c.sup, beName(c.be), c.plant, yrLabel(c), c.n, String(c.amt).replace('.', ',')]);
+  exportRows('kazzinc-riski.csv', head, lines, f0(list.length) + ' ' + plural(list.length, 'случай', 'случая', 'случаев'));
+}
+if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then((d) => { if (d) { saver = d; const b = $('#export'); if (b) b.textContent = 'Скачать CSV'; } }).catch(() => {});
+else saver = {save: ({filename, data}) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type: 'text/csv;charset=utf-8'})); a.download = filename; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); return Promise.resolve(); }};
+
+
+// ================= REGISTRY
+const DST = [['', 'Любой'], ['Действует', 'Действует'], ['В архиве', 'В архиве'], ['Готов для оформления в архив', 'Готов к архиву'], ['Закрыт', 'Закрыт'], ['Исполнен', 'Исполнен'], ['Расторгнут', 'Расторгнут']];
+const dAmt = (d, yr) => (yr === 'all' ? d.a : d['a' + yr.slice(2)]) || 0;
+const dCnt = (d, yr) => (yr === 'all' ? d.n23 + d.n24 + d.n25 + d.n26 : d['n' + yr.slice(2)]) || 0;
+const dKey = (t) => (t ? t.slice(6) + t.slice(3, 5) + t.slice(0, 2) : '');
+const moneyC = (mln, cur) => (mln == null || mln === '' ? '—' : !cur || cur === 'KZT' ? money(mln) : money(mln).replace('₸', cur));
+const dWhat = (d) => (d.what || '').split(' | ').join('; ');
+function dStatusBdg(st) { const b = el('span', 'bdg' + (st === 'Действует' ? ' g' : st === 'Расторгнут' ? ' r' : ''), st || '—'); return b; }
+function viewRegistry([dogs, sups]) {
+  const v = $('#view'); v.replaceChildren(); const yr = state.yr;
+  const ctrl = el('div', 'ctrl'); ctrl.append(search('Номер договора, поставщик, БИН, предмет'), segTabs());
+  const sel = (label, id, opts, val, set) => { const f = el('div', 'f'); const l = el('label', '', label); l.htmlFor = id; const sl = el('select'); sl.id = id; opts.forEach(([k, t]) => sl.append(new Option(t, k))); sl.value = val; sl.addEventListener('change', () => { set(sl.value); state.shown = 50; render(); }); f.append(l, sl); return f; };
+  const bes = Array.from(new Set(dogs.map((d) => d.be))).sort((a, b) => (BE[a] ? 0 : 1) - (BE[b] ? 0 : 1) || a.localeCompare(b));
+  ctrl.append(sel('Статус', 'd-st', DST, state.dSt, (x) => { state.dSt = x; }), sel('Предприятие', 'd-be', [['', 'Все']].concat(bes.map((b) => [b, beName(b)])), state.dBe, (x) => { state.dBe = x; }), sel('Риски', 'd-rk', [['', 'Любые'], ['any', 'Есть случаи'], ['hi', 'Есть высокого уровня']], state.dRk, (x) => { state.dRk = x; }));
+  const supMap = new Map(); dogs.forEach((d) => { const x = supMap.get(d.sup); if (x) x.n++; else supMap.set(d.sup, {code: d.sup, name: d.supn, n: 1, key: (d.supn + ' ' + d.sup + ' ' + d.bin).toLowerCase()}); });
+  const supList = Array.from(supMap.values()).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'ru'));
+  if (state.dSup && supMap.has(state.dSup)) {
+    const sx = supMap.get(state.dSup); const ch = el('div', 'chip'); ch.append(el('span', '', 'Поставщик: ' + sx.name)); ch.title = sx.name + ' · код ' + sx.code;
+    const xb = el('button', '', '✕'); xb.type = 'button'; xb.setAttribute('aria-label', 'Снять фильтр поставщика'); xb.addEventListener('click', () => { state.dSup = ''; state.shown = 50; render(); }); ch.append(xb); ctrl.append(ch);
+  } else {
+    const sf = el('div', 'f'); sf.style.position = 'relative'; const sl = el('label', '', 'Поставщик'); sl.htmlFor = 'd-sup'; const si = el('input'); si.id = 'd-sup'; si.type = 'text'; si.autocomplete = 'off'; si.style.minWidth = '230px';
+    const dd = el('div', 'sdd'); dd.hidden = true; let act = -1;
+    const pick = (x) => { state.dSup = x.code; state.shown = 50; render(); };
+    const draw = () => {
+      const q = si.value.trim().toLowerCase(); const m = (q ? supList.filter((x) => x.key.includes(q)) : supList).slice(0, 60); act = m.length ? 0 : -1; dd.replaceChildren();
+      if (!m.length) dd.append(el('div', 'none', 'Такого поставщика нет в реестре'));
+      m.forEach((x, i) => { const bt = el('button', i === 0 ? 'on' : ''); bt.type = 'button'; bt.append(el('span', '', x.name + ' · ' + x.code), el('small', '', f0(x.n) + ' ' + plural(x.n, 'договор', 'договора', 'договоров'))); bt.addEventListener('mousedown', (e) => { e.preventDefault(); pick(x); }); dd.append(bt); });
+      dd.hidden = false; dd._m = m;
+    };
+    si.addEventListener('focus', draw); si.addEventListener('input', draw);
+    si.addEventListener('blur', () => { setTimeout(() => { dd.hidden = true; }, 120); });
+    si.addEventListener('keydown', (e) => {
+      const m = dd._m || []; const bs = dd.querySelectorAll('button');
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!m.length) return; act = (act + (e.key === 'ArrowDown' ? 1 : -1) + m.length) % m.length; bs.forEach((b2, i) => b2.classList.toggle('on', i === act)); if (bs[act]) bs[act].scrollIntoView({block: 'nearest'}); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (m[act]) pick(m[act]); }
+      else if (e.key === 'Escape') { dd.hidden = true; }
+    });
+    sf.append(sl, si, dd); ctrl.append(sf);
+  }
+  if (state.dSt || state.dBe || state.dRk || state.dSup || state.seg || state.q) ctrl.append(linkBtn('Сбросить', () => { Object.assign(state, {dSt: '', dBe: '', dRk: '', dSup: '', seg: '', q: '', shown: 50}); render(); }));
+  v.append(ctrl);
+  const q = state.q.trim().toLowerCase();
+  let rows = dogs.filter((d) => (yr === 'all' ? d.n23 + d.n24 + d.n25 + d.n26 : d['n' + yr.slice(2)]) > 0 && (!state.seg || d.seg === state.seg) && (!state.dSt || d.st === state.dSt) && (!state.dBe || d.be === state.dBe) && (!state.dSup || d.sup === state.dSup) &&
+    (!state.dRk || (state.dRk === 'hi' ? d.rkh > 0 : d.rk > 0)) && (!q || (d.legal + ' ' + d.num + ' ' + d.supn + ' ' + d.bin + ' ' + d.sup + ' ' + d.what + ' ' + d.plant).toLowerCase().includes(q)));
+  const sumA = rows.reduce((a, d) => a + dAmt(d, yr), 0), nAct = rows.filter((d) => d.st === 'Действует').length, nRk = rows.filter((d) => d.rk > 0).length;
+  const k = el('div', 'kpis'); k.style.gridTemplateColumns = 'repeat(auto-fit,minmax(190px,1fr))';
+  k.append(kpi('Договоров', f0(rows.length), 'с закупками за период'), kpi('Закуплено', money(sumA), 'принято товаров и услуг, в тенге без НДС'), kpi('Действуют', f0(nAct), rows.length ? pct(nAct / rows.length * 100) + ' договоров' : ''), kpi('Со случаями риска', f0(nRk), 'смотрите колонку «Риски»'));
+  v.append(k);
+  const sset = new Set(sups.map((s) => s.code));
+  const cols = [
+    {k: 'dog', t: 'Договор', asc: 1, nw: 1, sort: (d) => d.legal || d.num, w: (d) => { const x = el('div'); const n = el('div', 'cm clip', d.legal || d.num); n.style.maxWidth = '190px'; n.title = d.legal || d.num; x.append(n, el('div', 'cs', 'SAP ' + d.num)); return x; }},
+    {k: 'sup', t: 'Поставщик', asc: 1, sort: (d) => d.supn, w: (d) => { const x = el('div'); const n = el('div', 'cm clip', d.supn); n.style.maxWidth = '150px'; n.title = d.supn; x.append(n, el('div', 'cs', d.bin ? 'БИН ' + d.bin : 'код ' + d.sup)); return x; }},
+    {k: 'what', t: 'Предмет', asc: 1, sort: (d) => d.what, w: (d) => { const x = el('div'); const m = el('div', 'cm clip', dWhat(d) || '—'); m.style.maxWidth = '170px'; m.title = dWhat(d); const sg = el('div', 'cs clip'); sg.style.maxWidth = '190px'; sg.append(sw(d.seg), document.createTextNode(' ' + d.seg + (d.plant ? ' · ' + d.plant : ''))); x.append(m, sg); return x; }},
+    {k: 'a', t: 'Закуплено', r: 1, sort: (d) => dAmt(d, yr), w: (d) => { const x = el('div'); x.append(el('div', 'cm num', money(dAmt(d, yr))), el('div', 'cs num', f0(dCnt(d, yr)) + ' ' + plural(dCnt(d, yr), 'приёмка', 'приёмки', 'приёмок'))); return x; }},
+    {k: 'sc', t: 'Сумма договора', r: 1, sort: (d) => (!d.cur || d.cur === 'KZT' ? d.sc || 0 : 0), w: (d) => moneyC(d.sc, d.cur)},
+    {k: 'term', t: 'Срок и статус', nw: 1, sort: (d) => dKey(d.d2), w: (d) => { const x = el('div'); x.append(el('div', 'cm', d.d2 ? 'до ' + d.d2 : '—'), dStatusBdg(d.st)); return x; }},
+    {k: 'rk', t: 'Риски', r: 1, sort: (d) => d.rkh * 1e5 + d.rk, w: (d) => (d.rk ? el('span', 'bdg' + (d.rkh ? ' r' : ''), f0(d.rk) + (d.rkh ? ' · ' + f0(d.rkh) + ' выс.' : '')) : '—')}
+  ];
+  if (state.sort && !cols.find((c) => c.k === state.sort)) state.sort = '';
+  rows = sortRows(rows, cols, 'a');
+  const [c, b] = card(f0(rows.length) + ' ' + plural(rows.length, 'договор', 'договора', 'договоров'), 'Нажмите на договор — откроются подробности. Сумма договора — с допсоглашениями, в валюте договора. Колонка «Риски» — случаи за все годы.'); b.style.padding = '0';
+  if (!rows.length) b.append(el('div', 'empty', 'Договоров не нашлось. Попробуйте сбросить фильтры.'));
+  else b.append(sortTable(cols, rows.slice(0, state.shown), {onRow: (d) => openDog(d, sset)}));
+  const ft = moreFoot(rows.length);
+  const ex = linkBtn(saver ? 'Скачать CSV' : 'Скопировать для Excel', () => exportDogs(rows, yr)); ex.id = 'export'; ft.prepend(ex);
+  c.append(ft); v.append(c);
+}
+function exportDogs(list, yr) {
+  const head = ['Договор', 'Номер в SAP', 'Поставщик', 'Код поставщика', 'БИН', 'Предприятие', 'Площадка', 'Сегмент', 'Предмет', 'Статус', 'Дата заключения', 'Начало действия', 'Окончание действия', 'Валюта договора', 'Сумма договора с допсоглашениями, млн', 'Закуплено за период, млн ₸', 'Закуплено за все годы, млн ₸', 'Приёмок за период', 'Заказов', 'Заявок', 'Номера заявок (первые три)', 'Случаев риска', 'Из них высокого уровня'];
+  const n = (x) => String(x == null || x === '' ? '' : x).replace('.', ',');
+  const lines = list.map((d) => [d.legal, d.num, d.supn, d.sup, d.bin, beName(d.be), d.plant, d.seg, dWhat(d), d.st, d.d0, d.d1, d.d2, d.cur, n(d.sc), n(dAmt(d, yr)), n(d.a), dCnt(d, yr), d.np, d.nz, d.rq, d.rk, d.rkh]);
+  exportRows('kazzinc-reestr-dogovorov.csv', head, lines, f0(list.length) + ' ' + plural(list.length, 'договор', 'договора', 'договоров'));
+}
+function openDog(d, sset) {
+  lastFocus = document.activeElement; const p = $('#panel'); p.replaceChildren();
+  const h = el('div', 'p-h'); const t = el('div'); const tags = el('div'); tags.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap';
+  const sp = el('span', 'pill'); sp.append(sw(d.seg), document.createTextNode(d.seg)); tags.append(sp, dStatusBdg(d.st));
+  const h2 = el('h2', '', 'Договор ' + (d.legal || d.num)); h2.id = 'p-title'; t.append(tags, h2); t.append(el('div', 'cs', 'Номер в SAP: ' + d.num));
+  const x = el('button', 'p-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Закрыть'); x.addEventListener('click', closeCase); h.append(t, x); p.append(h);
+  const b = el('div', 'p-b'); const dl = el('dl', 'kv'); const kv = (k, val) => { dl.append(el('dt', '', k), el('dd', '', val)); };
+  kv('Поставщик', d.supn); kv(d.bin ? 'БИН' : 'Код поставщика', d.bin || d.sup); kv('Предприятие', beName(d.be) + ' (БЕ ' + d.be + ')'); kv('Площадка', d.plant || '—');
+  if (d.what) kv('Что закупали', dWhat(d) + ' (крупнейшие позиции по сумме)');
+  kv('Заключён', d.d0 || '—'); kv('Срок действия', (d.d1 || '—') + ' — ' + (d.d2 || '—'));
+  kv('Сумма договора', moneyC(d.sc, d.cur) + (d.sc ? ' с допсоглашениями' : ' (в выгрузке не указана)'));
+  kv('Закуплено за все годы', money(d.a)); YEARS.forEach((y) => { const a = d['a' + y.slice(2)]; if (a) kv('· ' + y, money(a) + ', ' + f0(d['n' + y.slice(2)]) + ' ' + plural(d['n' + y.slice(2)], 'приёмка', 'приёмки', 'приёмок')); });
+  kv('Заказов на поставку', f0(d.np)); kv('Заявки', d.nz ? f0(d.nz) + (d.nz > 3 ? ', в первых приёмках: ' : ': ') + d.rq.split(' ').join(', ') : 'в выгрузке не указаны'); kv('Дата заявки', 'в выгрузках нет'); kv('Приёмки', (d.f || '—') + ' — ' + (d.l || '—') + ' (первое и последнее)');
+  kv('Случаи риска', d.rk ? f0(d.rk) + (d.rkh ? ', из них высокого уровня — ' + f0(d.rkh) : '') : 'нет');
+  b.append(dl); p.append(b);
+  const f = el('div', 'p-f');
+  if (sset.has(d.sup)) { const s1 = el('button', 'btn btn-p', 'Страница поставщика'); s1.type = 'button'; s1.addEventListener('click', () => { closeCase(); openSup(d.sup); }); f.append(s1); }
+  if (d.rk) { const s2 = el('button', 'btn' + (sset.has(d.sup) ? '' : ' btn-p'), 'Случаи риска'); s2.type = 'button'; s2.addEventListener('click', () => { closeCase(); state.from = location.hash; state.qNext = d.num; state.rInd = ''; state.rLvl = ''; state.rBe = ''; state.rSup = ''; go('risks'); }); f.append(s2); }
+  if (f.childNodes.length) p.append(f);
+  $('#scrim').hidden = false; p.hidden = false; x.focus();
+}
+
+// ================= METHOD
+function viewMethod() {
+  const v = $('#view'); v.replaceChildren();
+  const [c, b] = card('Методика'); const n = el('div', 'note');
+  const H = (t) => n.append(el('h3', '', t)); const P = (t) => n.append(el('p', '', t)); const UL = (items) => { const u = el('ul'); items.forEach((i) => u.append(el('li', '', i))); n.append(u); };
+  H('Откуда данные');
+  P('Четыре выгрузки из SAP, которые прислал Казцинк: три файла поступлений на склады (вид движения 101) и файл приёмки услуг. Период — январь 2023 — октябрь 2026. Суммы — в тенге без НДС. Повторы записей, которые появлялись из-за привязки к нескольким заявкам, убраны.');
+  H('Сегменты');
+  P('Поля «сегмент» или «группа материалов» в выгрузках нет, поэтому сегменты выделены так:');
+  UL(['Услуги — всё из отдельной выгрузки приёмки услуг.', 'Сырьё — коды материалов на CO, SY, RU и 0000 (концентраты, руда, полупродукты).', 'Оборудование и ОС — коды на ZZ, ZF и F.', 'МТР — всё остальное: материалы, запчасти, топливо, химия.']);
+  P('Внутри МТР и оборудования группы взяты по коду КПВЭД из справочника характеристик материалов. Названия сырья в SAP содержат имя поставщика или месторождения (код заводится под каждого поставщика), поэтому мы объединяем их в сводные позиции «металл + вид сырья», например «Золото в медном концентрате»: так цены разных поставщиков можно сравнить. Исходные коды SAP видны на странице позиции. Сырьё сгруппировано по металлу, за который платят: по началу названия позиции в SAP (AU — золото, AG — серебро, ZN — цинк, CU — медь, PB — свинец); штрафы за примеси вынесены отдельно. Услуги сгруппированы по виду (ремонт, энергия, строительство, транспорт и т. д.) по ключевым словам в названии. Эти группы составлены нами — их стоит сверить с классификацией Казцинка.');
+  H('Экономия');
+  P('Для каждого товара в одной единице измерения за один год сравниваем средние цены разных поставщиков. Лучшая цена — самая низкая из них; поставщики с одной мелкой поставкой в расчёт лучшей цены не берутся. Экономия — разница между ценой поставщика и лучшей ценой, умноженная на купленное количество. Расхождения больше чем в 10 раз считаем ошибкой единиц и не учитываем.');
+  P('Это оценка по ценам самого Казцинка. Разница бывает оправданной: другое качество, срочность, маленькая партия, доставка. Чтобы сравнить с рынком, нужен внешний источник цен.');
+  H('Риски');
+  ORDER.forEach((id) => P(IND[id].t + '. ' + IND[id].s));
+  P('Уровень: высокий — от 100 млн ₸, средний — от 10 до 100 млн ₸, низкий — меньше. Для цены выше медианы высокий уровень ещё и при превышении в 5 раз и больше, средний — в 3 раза.');
+  H('Реестр закупок');
+  P('Одна строка — один договор (по номеру договора в SAP). В реестр попадают договоры, по которым за выбранный период были поступления на склады или приёмка услуг; сумма «Закуплено» — стоимость принятого за период товара и услуг в тенге без НДС (это не оплата и не выручка Казцинка). Сумма договора — с допсоглашениями, в валюте договора; заглушки вроде 999 999 999 999 999 не показываются. Если по договору были поставщики с разными кодами, в строке указан тот, на кого пришла большая сумма. Приёмок без договора — 254 строки на 0,2 млрд ₸, в реестр они не входят. Имена индивидуальных предпринимателей и физических лиц скрыты: вместо них код поставщика.');
+  H('Чего не хватает');
+  P('Нет дат создания и согласования заявок, дат заказов, данных тендеров (участники, ставки, победитель) и цены из заказа. С ними можно посчитать срок закупки, экономию от тендеров и уровень конкуренции.');
+  b.append(n); v.append(c);
+}
+
+// ================= start
+route = parseHash(); render();
+})();
+</script>
+
+</body></html>
